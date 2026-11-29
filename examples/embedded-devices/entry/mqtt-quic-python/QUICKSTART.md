@@ -136,7 +136,8 @@ MQTT_TRANSPORT=quic
 
 # Authentication (Server-TLS mode)
 MQTT_USERNAME=3cb4589c-007a-4bac-866c-d97bf73cef50
-MQTT_PASSWORD=r8Xd9jQ7#I3G%mnW
+# Set your own: the password shown when you create or reset your device credentials
+MQTT_PASSWORD=your-device-password
 
 # TLS/SSL Settings
 MQTT_TLS_ENABLED=true
