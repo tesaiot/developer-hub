@@ -43,7 +43,7 @@ async def get_fleet_anomalies(
     Returns:
         dict with anomalies, summary, and groupings
     """
-    async with httpx.AsyncClient(verify=False, timeout=30.0) as client:
+    async with httpx.AsyncClient(timeout=30.0) as client:
         params = {
             "days": days,
             "limit": limit

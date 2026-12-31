@@ -1,5 +1,7 @@
 # TESAIoT BDH AI Analytics API - Python Client
 
+> **Analytics with an API key: not available at this time.**
+
 A full-featured Python client for the TESAIoT BDH AI Analytics API.
 
 ## Features

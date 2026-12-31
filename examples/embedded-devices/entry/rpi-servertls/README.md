@@ -119,7 +119,7 @@ rpi-servertls/
 | `MQTT_PORT` | MQTT TLS port | `8884` |
 | `MQTT_USERNAME` | MQTT username (device_id) | Required |
 | `MQTT_PASSWORD` | MQTT password | Required |
-| `CA_CERT_PATH` | Path to CA certificate | `./certs/ca-chain.pem` |
+| `CA_CERT_PATH` | CA certificate for MQTT (HTTPS uses the public store) | `./certs/ca-chain.pem` |
 | `API_BASE_URL` | HTTPS API endpoint | `https://api.tesaiot.dev` |
 | `API_KEY` | API Key for HTTPS | Required for HTTPS mode |
 
