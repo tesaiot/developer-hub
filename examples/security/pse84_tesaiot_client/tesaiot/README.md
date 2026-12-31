@@ -232,7 +232,7 @@ void app_init(void) {
 For licensing and technical support:
 
 - Email: support@tesaiot.com
-- Website: https://tesaiot.com
+- Website: https://www.tesaiot.com
 
 ---
 

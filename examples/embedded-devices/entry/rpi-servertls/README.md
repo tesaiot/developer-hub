@@ -37,7 +37,10 @@ Perfect for beginners who want to quickly prototype IoT solutions.
 # Update system
 sudo apt update && sudo apt upgrade -y
 
-# Install Python dependencies
+# Install Python dependencies in a virtual environment
+# (Raspberry Pi OS refuses pip3 install outside one)
+python3 -m venv .venv
+source .venv/bin/activate
 pip3 install -r requirements.txt
 ```
 
@@ -76,7 +79,7 @@ MQTT_HOST=mqtt.tesaiot.dev
 MQTT_PORT=8884
 MQTT_USERNAME=your-device-id
 MQTT_PASSWORD=your-password
-CA_CERT_PATH=./certs/ca.pem
+CA_CERT_PATH=./certs/ca-chain.pem
 ```
 
 ### 4. Run
@@ -103,7 +106,7 @@ rpi-servertls/
 ├── requirements.txt     # Python dependencies
 ├── .env.example         # Configuration template
 ├── certs/               # TLS certificates
-│   └── ca.pem           # CA certificate
+│   └── ca-chain.pem     # CA certificate chain
 └── README.md            # This file
 ```
 
@@ -116,7 +119,7 @@ rpi-servertls/
 | `MQTT_PORT` | MQTT TLS port | `8884` |
 | `MQTT_USERNAME` | MQTT username (device_id) | Required |
 | `MQTT_PASSWORD` | MQTT password | Required |
-| `CA_CERT_PATH` | Path to CA certificate | `./certs/ca.pem` |
+| `CA_CERT_PATH` | Path to CA certificate | `./certs/ca-chain.pem` |
 | `API_BASE_URL` | HTTPS API endpoint | `https://api.tesaiot.dev` |
 | `API_KEY` | API Key for HTTPS | Required for HTTPS mode |
 

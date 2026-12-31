@@ -188,7 +188,7 @@ MQTT Error: Not authorized
 MQTT Error: unable to verify the first certificate
 ```
 
-**Solution:** Set `rejectUnauthorized: false` for development only. In production, ensure proper CA certificates are installed.
+**Solution:** Copy ca-chain.pem from your credentials bundle next to the program, or set `CA_CERT_PATH`. Do not switch the certificate check off.
 
 ## Security Notes
 

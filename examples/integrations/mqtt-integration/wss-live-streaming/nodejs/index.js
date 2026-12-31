@@ -19,6 +19,19 @@
 
 require("dotenv").config();
 const mqtt = require("mqtt");
+const fs = require("fs");
+const path = require("path");
+
+// The TESAIoT CA file. Without it the program stops; it never connects unchecked.
+function brokerCa() {
+  const file = process.env.CA_CERT_PATH || path.join(__dirname, "ca-chain.pem");
+  if (!fs.existsSync(file)) {
+    console.error(`ERROR: CA file not found: ${file}`);
+    console.error("Copy ca-chain.pem from a credentials bundle downloaded from the platform next to index.js, or set CA_CERT_PATH.");
+    process.exit(1);
+  }
+  return fs.readFileSync(file);
+}
 
 // =============================================================================
 // Configuration
@@ -129,7 +142,7 @@ function createClient() {
     username: config.token,
     password: config.token, // Same value for both username and password
     clientId: config.clientId,
-    rejectUnauthorized: false, // Set to true in production with proper CA certs
+    ca: brokerCa(),  // the broker certificate is checked against this file
     reconnectPeriod: config.reconnectPeriod,
     connectTimeout: config.connectTimeout,
     keepalive: config.keepalive,

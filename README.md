@@ -160,7 +160,7 @@ All examples connect to TESAIoT Platform's 14 core services. Here's a simplified
 
 ### 1. Get Your Credentials
 
-1. Sign in to your TESAIoT Platform account
+1. Sign in to your TESAIoT Platform account at <https://admin.tesaiot.dev> (for an account, ask your course or project lead)
 2. Create an organization
 3. Register a device
 4. Download credentials bundle (choose based on your example):

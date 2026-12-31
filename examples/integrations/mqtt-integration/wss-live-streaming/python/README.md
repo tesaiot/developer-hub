@@ -176,7 +176,7 @@ MQTT_TOPIC=device/5a96f40c-1762-4ff3-b570-bdf809e5e695/telemetry/#
 | `Invalid token format`           | Token must start with `tesa_mqtt_`                    |
 | `Connection refused`             | Check network and firewall settings                   |
 | `Authentication failed`          | Verify token is not expired                           |
-| `SSL: CERTIFICATE_VERIFY_FAILED` | Update CA certificates or set `CERT_NONE` for testing |
+| `SSL: CERTIFICATE_VERIFY_FAILED` | Use the `ca-chain.pem` from your bundle |
 | `No messages received`           | Confirm devices are publishing                        |
 
 ## Dependencies

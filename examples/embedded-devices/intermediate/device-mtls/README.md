@@ -221,7 +221,7 @@ Test Results (2025‑09‑15) — 2‑minute run
 
 Recommendations
 
-- For HTTPS mTLS: no further action needed; current config works with system trust for tesaiot.com.
+- HTTPS ingest with a client certificate: not available at this time. The HTTPS result above is from 2025-09-15.
 - For MQTTS mTLS: verify that the device’s client certificate is authorized on the broker and that the broker maps client cert to permissions for topic `device/<device_id>/telemetry`.
 
 Schema Tips

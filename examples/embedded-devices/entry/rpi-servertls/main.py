@@ -52,7 +52,7 @@ def load_config():
         'mqtt_port': int(os.getenv('MQTT_PORT', '8884')),
         'mqtt_username': os.getenv('MQTT_USERNAME'),
         'mqtt_password': os.getenv('MQTT_PASSWORD'),
-        'ca_cert_path': os.getenv('CA_CERT_PATH', './certs/ca.pem'),
+        'ca_cert_path': os.getenv('CA_CERT_PATH', './certs/ca-chain.pem'),
         'api_base_url': os.getenv('API_BASE_URL', 'https://api.tesaiot.dev'),
         'api_key': os.getenv('API_KEY'),
     }

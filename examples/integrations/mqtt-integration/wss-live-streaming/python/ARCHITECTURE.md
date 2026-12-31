@@ -156,18 +156,13 @@ except (AttributeError, TypeError):
 ```python
 import ssl
 
-# Option 1: Use system CA certificates (production)
-self.client.tls_set(cert_reqs=ssl.CERT_REQUIRED)
-
-# Option 2: Custom CA certificate
+# The TESAIoT CA file (default: ca-chain.pem next to main.py)
 self.client.tls_set(
     ca_certs="/path/to/ca-chain.pem",
     cert_reqs=ssl.CERT_REQUIRED
 )
 
-# Option 3: Skip verification (development only)
-self.client.tls_set(cert_reqs=ssl.CERT_NONE)
-self.client.tls_insecure_set(True)
+# The check is never switched off
 ```
 
 ## Key Design Decisions

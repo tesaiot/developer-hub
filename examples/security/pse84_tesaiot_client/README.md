@@ -435,7 +435,7 @@ pse84_trustm_tesaiot_mqtt_mTLS/
 | PSoC Edge E84 Datasheet | [Infineon](https://www.infineon.com/psoc-edge) |
 | OPTIGA Trust M Datasheet | [Infineon](https://www.infineon.com/optiga-trust-m) |
 | ModusToolbox | [Download](https://www.infineon.com/modustoolbox) |
-| TESAIoT Platform | [tesaiot.com](https://tesaiot.com) |
+| TESAIoT Platform | [www.tesaiot.com](https://www.tesaiot.com) |
 
 ---
 

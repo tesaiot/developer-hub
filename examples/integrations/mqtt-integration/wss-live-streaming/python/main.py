@@ -80,15 +80,6 @@ class TESAIoTMQTTClient:
         # Set credentials (token is used for both username and password)
         self.client.username_pw_set(username=self.token, password=self.token)
 
-        # Enable TLS for WSS
-        ca_cert = os.getenv("CA_CERT_PATH", None)
-        if ca_cert and os.path.exists(ca_cert):
-            self.client.tls_set(ca_certs=ca_cert, cert_reqs=ssl.CERT_REQUIRED)
-        else:
-            # Use system CA certs with relaxed verification for testing
-            self.client.tls_set(cert_reqs=ssl.CERT_NONE)
-            self.client.tls_insecure_set(True)
-
         # Set callbacks
         self.client.on_connect = self._on_connect
         self.client.on_message = self._on_message
@@ -97,6 +88,19 @@ class TESAIoTMQTTClient:
 
         # Running flag for graceful shutdown
         self.running = True
+
+    def _enable_tls(self) -> None:
+        """Check the broker certificate against the TESAIoT CA file."""
+        ca_cert = os.getenv("CA_CERT_PATH") or os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "ca-chain.pem"
+        )
+        if not os.path.isfile(ca_cert):
+            sys.exit(
+                f"ERROR: CA file not found: {ca_cert}\n"
+                "Copy ca-chain.pem from a credentials bundle downloaded from the "
+                "platform next to main.py, or set CA_CERT_PATH."
+            )
+        self.client.tls_set(ca_certs=ca_cert, cert_reqs=ssl.CERT_REQUIRED)
 
     def _parse_broker_url(self, url: str) -> tuple[str, int, str]:
         """
@@ -276,6 +280,8 @@ class TESAIoTMQTTClient:
         print(f"  Client ID: {self.client_id}")
         print(f"  Token: {self.token[:20]}...{self.token[-4:]}")
         print("")
+
+        self._enable_tls()
 
         try:
             self.client.connect(self.host, self.port)
