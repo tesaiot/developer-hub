@@ -176,7 +176,7 @@ python mqtt_quic_advanced.py <device_id> <password>
 
 ### 1. Download Bundle from TESAIoT Admin UI
 
-1. Navigate to your device in the Admin UI (https://admin.tesaiot.com)
+1. Navigate to your device in the Admin UI (https://admin.tesaiot.dev)
 2. Go to **Credentials** tab
 3. Click **Download MQTT-QUIC Server-TLS Bundle**
 4. Extract to this directory

@@ -119,7 +119,7 @@ PORT=8000
 
 To integrate with TESAIoT Platform:
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Settings** > **API Keys**
 3. Click **Create API Key** with required scopes:
    - `devices:read`

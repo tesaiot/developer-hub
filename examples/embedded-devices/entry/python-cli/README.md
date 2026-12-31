@@ -46,7 +46,7 @@ Before using this example, you need to obtain credentials from the TESAIoT Platf
 
 ### 4.1 API Key
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Settings** > **API Keys**
 3. Click **Create API Key** and select required scopes:
    - `devices:read`

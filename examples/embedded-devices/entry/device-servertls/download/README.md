@@ -20,7 +20,7 @@ After downloading your credentials bundle, you should have folders like:
 
 ## How to Get Credentials
 
-1. Login to TESAIoT Admin UI (https://admin.tesaiot.com)
+1. Login to TESAIoT Admin UI (https://admin.tesaiot.dev)
 2. Navigate to Devices → Your Device
 3. Click "Download Credentials Bundle"
 4. Select "Server-TLS" authentication mode

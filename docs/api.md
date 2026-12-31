@@ -215,7 +215,7 @@ tesa_mqtt_acme-corp_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6
 
 ### Obtaining Tokens
 
-1. Log in to [Admin Portal](https://admin.tesaiot.com)
+1. Log in to [Admin Portal](https://admin.tesaiot.dev)
 2. Navigate to **Settings → MQTT API Tokens**
 3. Click **Create Token**
 4. Set permissions and expiration

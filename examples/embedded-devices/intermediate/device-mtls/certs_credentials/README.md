@@ -4,7 +4,7 @@ This directory should contain your certificate bundle downloaded from TESAIoT Ad
 
 ## How to Get Certificates
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Navigate to **Devices** > Select your device
 3. Click **Download Credentials Bundle**
 4. Extract the bundle into this directory

@@ -605,7 +605,7 @@ This document provides a comprehensive overview of how all 22 Open Source Exampl
 
 ### 2. Download Credentials
 
-1. Login to https://admin.tesaiot.com
+1. Login to https://admin.tesaiot.dev
 2. Navigate to **Devices** → Select device → **Credentials**
 3. Download appropriate bundle for your example
 4. Extract to example's `certs_credentials/` folder

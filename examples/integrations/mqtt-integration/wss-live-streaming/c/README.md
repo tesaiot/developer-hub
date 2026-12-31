@@ -50,7 +50,7 @@ export LIBRARY_PATH=$(brew --prefix mosquitto)/lib
 
 ### 2. Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My C App")

@@ -43,7 +43,7 @@ pip3 install -r requirements.txt
 
 ### 2. Download Credentials from TESAIoT Platform
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Devices** → Select your device → **Credentials** tab
 3. Click **Download Bundle** and select:
    - **Bundle Type**: `Server TLS` (port 8884)

@@ -174,7 +174,7 @@ Apache License 2.0 - See [LICENSE](./LICENSE) file.
 
 ## Credits
 
-- **TESAIoT Platform**: https://admin.tesaiot.com
+- **TESAIoT Platform**: https://admin.tesaiot.dev
 - **Thai Embedded Systems Association (TESA)**
 - **Plotly.js**: https://plotly.com/javascript/
 - **React**: https://react.dev/

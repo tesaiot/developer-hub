@@ -18,7 +18,7 @@ Uses Cesanta Mongoose single-file library with TLS backends: OpenSSL, mbedTLS, o
 
 ### Step 1: Download Server-TLS Bundle
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Devices** > Select your device
 3. Go to the **Credentials** tab
 4. Click **Download Server-TLS Bundle** (MQTT or HTTPS)

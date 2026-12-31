@@ -79,7 +79,7 @@ pip install -r requirements.txt
 
 ### Step 1: Download MQTT-QUIC Bundle
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Devices** > Select your device
 3. Go to the **Credentials** tab
 4. Click **Download MQTT-QUIC Server-TLS Bundle**

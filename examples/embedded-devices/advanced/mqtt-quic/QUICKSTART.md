@@ -11,7 +11,7 @@ This guide shows how to test MQTT connectivity using credentials downloaded from
 
 ### Step 1: Download Credentials
 
-1. Login to Admin UI: https://admin.tesaiot.com
+1. Login to Admin UI: https://admin.tesaiot.dev
 2. Go to **Devices** → Select your device
 3. Click **Credentials** tab
 4. Click **Download MQTT-QUIC Bundle**

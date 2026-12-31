@@ -182,7 +182,7 @@ device/sensor-001/telemetry/+  # All telemetry types from sensor-001
 
 - **Documentation**: You're reading it!
 - **Issues**: [GitHub Issues](https://github.com/tesaiot/developer-hub/issues)
-- **Support**: [admin.tesaiot.com](https://admin.tesaiot.com) → Help
+- **Support**: [admin.tesaiot.dev](https://admin.tesaiot.dev) → Help
 
 ## Common Issues
 
