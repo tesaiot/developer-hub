@@ -1,5 +1,7 @@
 # TESAIoT Edge AI Device Simulator - Python
 
+> This example uses plain MQTT (port 1883). It needs a broker of your own on your local network; the public TESAIoT broker does not accept unencrypted connections.
+
 This example simulates an IoT device (Infineon XENSIV DPS368) that publishes telemetry data to an MQTT broker with periodic anomaly injection for Edge AI testing.
 
 ## Prerequisites

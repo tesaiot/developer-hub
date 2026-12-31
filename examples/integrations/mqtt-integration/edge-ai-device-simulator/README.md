@@ -1,5 +1,7 @@
 # TESAIoT Edge AI Device Simulator
 
+> This example uses plain MQTT (port 1883). It needs a broker of your own on your local network; the public TESAIoT broker does not accept unencrypted connections.
+
 IoT device simulator for generating realistic sensor telemetry with anomaly injection for Edge AI testing. Demonstrates end-to-end IoT data flow from device to dashboard.
 
 ## Overview
