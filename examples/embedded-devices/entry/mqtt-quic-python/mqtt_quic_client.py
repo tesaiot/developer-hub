@@ -46,7 +46,7 @@ except ImportError:
         sys.exit(1)
 
 # Configuration
-MQTT_BROKER_HOST = "tesaiot.com"
+MQTT_BROKER_HOST = "tesaiot.dev"
 MQTT_BROKER_PORT = 14567
 MQTT_QOS = 1
 MQTT_KEEPALIVE = 60

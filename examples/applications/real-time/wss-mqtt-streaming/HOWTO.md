@@ -52,7 +52,7 @@ Before you begin, ensure you have:
 3. **Devices** registered and sending telemetry
 4. **Development Environment**:
    - Python 3.8+ or Node.js 16+
-   - Network access to `mqtt.tesaiot.com:8085`
+   - Network access to `mqtt.tesaiot.dev:8085`
 
 ---
 
@@ -60,7 +60,7 @@ Before you begin, ensure you have:
 
 ### Using TESAIoT Admin UI (Recommended)
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Navigate to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter configuration:
@@ -73,13 +73,13 @@ Before you begin, ensure you have:
 
 ```bash
 # Login to get JWT token
-JWT_TOKEN=$(curl -sk -X POST https://admin.tesaiot.com/api/v1/auth/login \
+JWT_TOKEN=$(curl -sk -X POST https://admin.tesaiot.dev/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "your@email.com", "password": "your-password"}' \
   | jq -r '.token')
 
 # Generate MQTT API Token
-curl -sk -X POST "https://admin.tesaiot.com/api/v1/organizations/YOUR_ORG_ID/mqtt-tokens" \
+curl -sk -X POST "https://admin.tesaiot.dev/api/v1/organizations/YOUR_ORG_ID/mqtt-tokens" \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
@@ -126,7 +126,7 @@ Create a `.env` file in your project:
 MQTT_API_TOKEN=tesa_mqtt_yourorg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 # Optional (defaults shown)
-MQTT_BROKER_URL=wss://mqtt.tesaiot.com:8085/mqtt
+MQTT_BROKER_URL=wss://mqtt.tesaiot.dev:8085/mqtt
 MQTT_SUBSCRIBE_TOPIC=device/+/telemetry/#
 MQTT_CLIENT_ID=my-app-unique-id
 ```
@@ -136,7 +136,7 @@ MQTT_CLIENT_ID=my-app-unique-id
 | Parameter | Value | Description |
 |-----------|-------|-------------|
 | Protocol | WSS | WebSocket Secure |
-| Host | `mqtt.tesaiot.com` | MQTT broker hostname |
+| Host | `mqtt.tesaiot.dev` | MQTT broker hostname |
 | Port | `8085` | WSS port |
 | Path | `/mqtt` | WebSocket path |
 | Username | `<token>` | Your MQTT API token |
@@ -155,7 +155,7 @@ from datetime import datetime
 
 # Configuration
 token = "tesa_mqtt_yourorg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-broker_host = "mqtt.tesaiot.com"
+broker_host = "mqtt.tesaiot.dev"
 broker_port = 8085
 
 # Create client with WebSocket transport
@@ -185,7 +185,7 @@ client.connect(broker_host, broker_port, keepalive=60)
 const mqtt = require('mqtt');
 
 const token = 'tesa_mqtt_yourorg_xxxxxxxxxxxxxxxxxxxxxxxxxxxx';
-const brokerUrl = 'wss://mqtt.tesaiot.com:8085/mqtt';
+const brokerUrl = 'wss://mqtt.tesaiot.dev:8085/mqtt';
 
 const client = mqtt.connect(brokerUrl, {
     username: token,

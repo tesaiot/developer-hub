@@ -26,8 +26,8 @@
 ```bash
 cd tutorial/examples/device-to-platform/serverTLS/CLI_Python
 
-# 🇬🇧 Single telemetry document to production (https://tesaiot.com)
-# 🇹🇭 ส่งข้อความเดียวไปยังระบบจริง (https://tesaiot.com)
+# 🇬🇧 Single telemetry document to production (https://tesaiot.dev)
+# 🇹🇭 ส่งข้อความเดียวไปยังระบบจริง (https://tesaiot.dev)
 ./post_https_sample.py
 
 # 🇬🇧 Override base URL (e.g., staging) and preview payload only

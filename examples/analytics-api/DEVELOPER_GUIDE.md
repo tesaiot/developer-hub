@@ -44,13 +44,13 @@ Get your API token from the TESAIoT Admin Portal under **Settings > API Tokens**
 ### Base URL
 
 ```
-https://admin.tesaiot.com/api/v1/bdh-ai
+https://admin.tesaiot.dev/api/v1/bdh-ai
 ```
 
 ### First API Call
 
 ```bash
-curl -X POST https://admin.tesaiot.com/api/v1/bdh-ai/analytics/anomalies \
+curl -X POST https://admin.tesaiot.dev/api/v1/bdh-ai/analytics/anomalies \
   -H "Authorization: Bearer $TESAIOT_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{

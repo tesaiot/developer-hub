@@ -50,7 +50,7 @@ npm install
 
 ### 2. Generate MQTT API Token
 
-1. Log in to TESAIoT Admin UI (https://admin.tesaiot.com)
+1. Log in to TESAIoT Admin UI (https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My Dashboard App")
@@ -84,7 +84,7 @@ You should see:
 
 ```
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker URL: wss://mqtt.tesaiot.com:8085/mqtt
+  Broker URL: wss://mqtt.tesaiot.dev:8085/mqtt
   Client ID: tesaiot-third-party-1702123456789
   Token: tesa_mqtt_yourorg_...xxxx
 Connected to TESAIoT MQTT Broker!
@@ -111,7 +111,7 @@ When devices publish telemetry, you'll see:
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `MQTT_API_TOKEN` | Your MQTT API token (required) | - |
-| `MQTT_BROKER_URL` | WSS broker URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| `MQTT_BROKER_URL` | WSS broker URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 | `MQTT_SUBSCRIBE_TOPIC` | Topics to subscribe | `device/+/telemetry/#` |
 | `MQTT_CLIENT_ID` | Unique client identifier | Auto-generated |
 
@@ -188,7 +188,7 @@ MQTT Error: Not authorized
 MQTT Error: unable to verify the first certificate
 ```
 
-**Solution:** Set `rejectUnauthorized: false` for development only. In production, ensure proper CA certificates are installed.
+**Solution:** Copy ca-chain.pem from your credentials bundle next to the program, or set `CA_CERT_PATH`. Do not switch the certificate check off.
 
 ## Security Notes
 

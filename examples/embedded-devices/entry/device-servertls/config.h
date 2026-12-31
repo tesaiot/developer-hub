@@ -38,10 +38,10 @@
 #endif
 
 /* Endpoint default for Server‑TLS (can be overridden) */
-#define DEFAULT_API_BASE_URL        "https://tesaiot.com"
+#define DEFAULT_API_BASE_URL        "https://tesaiot.dev"
 
 /* MQTT defaults (Server‑TLS): */
-#define DEFAULT_MQTT_HOST           "mqtt.tesaiot.com"
+#define DEFAULT_MQTT_HOST           "mqtt.tesaiot.dev"
 #define DEFAULT_MQTT_PORT           (8884U)
 
 /* Unified credentials directory for this example */

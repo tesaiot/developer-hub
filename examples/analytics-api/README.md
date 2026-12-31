@@ -14,7 +14,7 @@ The BDH AI Analytics API provides comprehensive analytics capabilities:
 ## API Base URL
 
 ```
-Production: https://admin.tesaiot.com/api/v1/bdh-ai
+Production: https://admin.tesaiot.dev/api/v1/bdh-ai
 Development: http://localhost:8000/api/v1/bdh-ai
 ```
 

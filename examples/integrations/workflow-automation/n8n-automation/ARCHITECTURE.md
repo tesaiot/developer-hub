@@ -126,7 +126,7 @@ n8n import:workflow --input=workflows/device-alert-slack.json
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  Method: GET                                                    │
-│  URL: https://admin.tesaiot.com/api/v1/devices                  │
+│  URL: https://admin.tesaiot.dev/api/v1/devices                  │
 │                                                                 │
 │  Headers:                                                       │
 │    X-API-Key: {{ $credentials.tesaiot.apiKey }}                 │

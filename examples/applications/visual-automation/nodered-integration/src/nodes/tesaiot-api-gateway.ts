@@ -23,7 +23,7 @@ const nodeInit: NodeInitializer = (RED): void => {
     RED.nodes.createNode(this, config);
 
     const credentials = this.credentials || {};
-    const defaultBaseUrl = 'https://admin.tesaiot.com/api/v1/external';
+    const defaultBaseUrl = 'https://admin.tesaiot.dev/api/v1/external';
     const baseUrl = (config.baseUrl || process.env.TESAIOT_BASE_URL || defaultBaseUrl).trim();
     const timeout = Number(config.timeout) || 10000;
     const verifyTls = config.verifyTls !== false;
@@ -71,7 +71,7 @@ const nodeInit: NodeInitializer = (RED): void => {
     category: 'config',
     defaults: {
       name: { value: '' },
-      baseUrl: { value: 'https://admin.tesaiot.com/api/v1/external', required: false },
+      baseUrl: { value: 'https://admin.tesaiot.dev/api/v1/external', required: false },
       timeout: { value: 10000 },
       verifyTls: { value: true }
     },

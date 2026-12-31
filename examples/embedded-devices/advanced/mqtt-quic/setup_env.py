@@ -29,7 +29,7 @@ def setup_env():
         config = json.load(f)
 
     # Extract values
-    mqtt_host = config.get('host', 'mqtt.tesaiot.com')
+    mqtt_host = config.get('host', 'mqtt.tesaiot.dev')
     mqtt_port = config.get('port', 14567)
     mqtt_username = config['auth']['username']
     mqtt_password = config['auth']['password']

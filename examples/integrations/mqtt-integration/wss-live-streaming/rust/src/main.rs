@@ -40,7 +40,7 @@ impl Config {
     fn from_env() -> Result<Self, Box<dyn Error>> {
         let token = env::var("MQTT_API_TOKEN").unwrap_or_default();
         let broker_url = env::var("MQTT_BROKER_URL")
-            .unwrap_or_else(|_| "wss://mqtt.tesaiot.com:8085/mqtt".to_string());
+            .unwrap_or_else(|_| "wss://mqtt.tesaiot.dev:8085/mqtt".to_string());
         let topic =
             env::var("MQTT_TOPIC").unwrap_or_else(|_| "device/+/telemetry/#".to_string());
         let client_id = env::var("MQTT_CLIENT_ID")
@@ -74,7 +74,7 @@ impl Config {
             eprintln!();
             eprintln!("Please set MQTT_API_TOKEN in .env file or environment variable");
             eprintln!("Generate a token from TESAIoT Admin UI:");
-            eprintln!("  1. Login to https://admin.tesaiot.com");
+            eprintln!("  1. Login to https://admin.tesaiot.dev");
             eprintln!("  2. Go to Organization Settings > MQTT API Tokens");
             eprintln!("  3. Click \"Generate New Token\"");
             return Err("MQTT_API_TOKEN is required".into());

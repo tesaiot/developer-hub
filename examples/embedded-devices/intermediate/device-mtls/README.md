@@ -18,7 +18,7 @@ Uses Cesanta Mongoose single-file library with TLS backends: OpenSSL, mbedTLS, o
 
 ### Step 1: Download mTLS Bundle
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Devices** > Select your device
 3. Go to the **Credentials** tab
 4. Click **Download mTLS Bundle** (MQTT or HTTPS)
@@ -61,7 +61,7 @@ cp -r /path/to/downloaded/bundle/* ../../shared/devices_credentials/<device-name
 - `make prepare` to sync credentials into `./certs_credentials`
 - Run for 2 minutes (every 10s):
   - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com:9444 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
-  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
 
 สรุปเริ่มต้นเร็ว (TH)
 - ดาวน์โหลดบันเดิล mTLS จาก Admin UI → Credentials
@@ -156,7 +156,7 @@ Run — MQTTS (mTLS)
 
 ```bash
 COMM_MODE=MQTTS \
-MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 \
+MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```
@@ -216,12 +216,12 @@ Test Results (2025‑09‑15) — 2‑minute run
   - Notes: client cert/key were used; server TLS verification via system trust (public CA) succeeded.
 - MQTTS mTLS (port 8883): OK. Published every 10s for 2 minutes.
   - Command:
-    - `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.com --port 8883 --period 2 --interval 10`
+    - `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.dev --port 8883 --period 2 --interval 10`
   - Notes: TLS handshake and PUBACK received (QoS1) each cycle.
 
 Recommendations
 
-- For HTTPS mTLS: no further action needed; current config works with system trust for tesaiot.com.
+- HTTPS ingest with a client certificate: not available at this time. The HTTPS result above is from 2025-09-15.
 - For MQTTS mTLS: verify that the device’s client certificate is authorized on the broker and that the broker maps client cert to permissions for topic `device/<device_id>/telemetry`.
 
 Schema Tips

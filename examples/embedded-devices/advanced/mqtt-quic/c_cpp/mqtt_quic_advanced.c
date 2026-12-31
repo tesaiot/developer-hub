@@ -68,11 +68,11 @@
 // ============================================
 
 // QUIC Configuration (Primary)
-#define QUIC_BROKER_HOST    "mqtt.tesaiot.com"
+#define QUIC_BROKER_HOST    "mqtt.tesaiot.dev"
 #define QUIC_BROKER_PORT    14567
 
 // TCP+TLS Configuration (Fallback)
-#define TCP_BROKER_HOST     "mqtt.tesaiot.com"
+#define TCP_BROKER_HOST     "mqtt.tesaiot.dev"
 #define TCP_BROKER_PORT     8884
 
 // MQTT Settings

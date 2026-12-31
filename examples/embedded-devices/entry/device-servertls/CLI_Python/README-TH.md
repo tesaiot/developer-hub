@@ -23,7 +23,7 @@
 ```bash
 cd tutorial/examples/device-to-platform/serverTLS/CLI_Python
 
-# ส่งข้อความเดียวไปยังระบบจริง (https://tesaiot.com)
+# ส่งข้อความเดียวไปยังระบบจริง (https://tesaiot.dev)
 ./post_https_sample.py
 
 # สลับไปยัง staging และดู payload โดยไม่ส่งจริง

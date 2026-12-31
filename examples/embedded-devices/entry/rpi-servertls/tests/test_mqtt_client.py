@@ -16,7 +16,7 @@ class TestMQTTClient:
         from mqtt_client import MQTTClient
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",
@@ -44,7 +44,7 @@ class TestMQTTClient:
         mock_instance = mock_mqtt_client.return_value
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",
@@ -59,7 +59,7 @@ class TestMQTTClient:
         result = client.connect()
 
         mock_instance.connect.assert_called_once_with(
-            "mqtt.tesaiot.com", 8884, 60
+            "mqtt.tesaiot.dev", 8884, 60
         )
 
     @patch("mqtt_client.mqtt.Client")
@@ -68,7 +68,7 @@ class TestMQTTClient:
         from mqtt_client import MQTTClient
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",
@@ -94,7 +94,7 @@ class TestMQTTClient:
         mock_instance.publish.return_value = mock_result
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",
@@ -117,7 +117,7 @@ class TestMQTTClient:
         from mqtt_client import MQTTClient
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",
@@ -136,7 +136,7 @@ class TestMQTTClient:
         from mqtt_client import MQTTClient
 
         client = MQTTClient(
-            host="mqtt.tesaiot.com",
+            host="mqtt.tesaiot.dev",
             port=8884,
             client_id="device-001",
             username="device-001",

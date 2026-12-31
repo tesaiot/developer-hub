@@ -42,7 +42,7 @@ interface UseMQTTStreamResult {
   clearMessages: () => void;
 }
 
-const DEFAULT_BROKER_URL = 'wss://mqtt.tesaiot.com:8085/mqtt';
+const DEFAULT_BROKER_URL = 'wss://mqtt.tesaiot.dev:8085/mqtt';
 const DEFAULT_TOPIC = 'device/+/telemetry/#';
 const DEFAULT_MAX_MESSAGES = 1000;
 

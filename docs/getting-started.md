@@ -119,7 +119,7 @@ client.tls_set(
     certfile="device.crt",
     keyfile="device.key"
 )
-client.connect("mqtt.tesaiot.com", 8883)
+client.connect("mqtt.tesaiot.dev", 8883)
 ```
 
 ### 2. Server TLS with Token
@@ -135,7 +135,7 @@ client.username_pw_set(
     username="device_id",
     password="api_token"
 )
-client.connect("mqtt.tesaiot.com", 8883)
+client.connect("mqtt.tesaiot.dev", 8883)
 ```
 
 ### 3. WebSocket Secure (WSS)
@@ -145,7 +145,7 @@ Best for: Browser applications, real-time dashboards
 ```javascript
 import mqtt from 'mqtt';
 
-const client = mqtt.connect('wss://mqtt.tesaiot.com:8085/mqtt', {
+const client = mqtt.connect('wss://mqtt.tesaiot.dev:8085/mqtt', {
     username: 'tesa_mqtt_org_token123...',
     password: '',
 });
@@ -182,7 +182,7 @@ device/sensor-001/telemetry/+  # All telemetry types from sensor-001
 
 - **Documentation**: You're reading it!
 - **Issues**: [GitHub Issues](https://github.com/tesaiot/developer-hub/issues)
-- **Support**: [admin.tesaiot.com](https://admin.tesaiot.com) → Help
+- **Support**: [admin.tesaiot.dev](https://admin.tesaiot.dev) → Help
 
 ## Common Issues
 
@@ -191,7 +191,7 @@ device/sensor-001/telemetry/+  # All telemetry types from sensor-001
 **Symptom**: Cannot connect to MQTT broker
 
 **Solutions**:
-1. Check network connectivity to mqtt.tesaiot.com
+1. Check network connectivity to mqtt.tesaiot.dev
 2. Verify certificates are valid and not expired
 3. Ensure firewall allows outbound port 8883/8085
 

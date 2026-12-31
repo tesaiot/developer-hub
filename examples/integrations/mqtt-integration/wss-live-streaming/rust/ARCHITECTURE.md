@@ -156,7 +156,7 @@ async fn main() -> Result<(), Box<dyn Error>> {
 use rumqttc::{MqttOptions, Transport};
 
 // Parse WSS URL
-let url = "wss://mqtt.tesaiot.com:8085/mqtt";
+let url = "wss://mqtt.tesaiot.dev:8085/mqtt";
 let (host, port, path) = parse_wss_url(url);
 
 // Configure options

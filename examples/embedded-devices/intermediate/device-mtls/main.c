@@ -411,7 +411,7 @@ int main(int argc, char **argv)
 
     if (is_mode_mqtts() != 0) {
       /* Send via MQTTS (mTLS) */
-      /* Use system trust for mqtt.tesaiot.com (public CA). Do not force device CA. */
+      /* Use system trust for mqtt.tesaiot.dev (public CA). Do not force device CA. */
       tls.ca_chain = NULL; tls.sni_name = mqtt_host;
       char topic[MAX_TOPIC_SIZE]; (void)snprintf(topic, sizeof(topic), "device/%s/telemetry", device_id);
       iot_mqtt_req_t mreq; (void)memset(&mreq, 0, sizeof(mreq));

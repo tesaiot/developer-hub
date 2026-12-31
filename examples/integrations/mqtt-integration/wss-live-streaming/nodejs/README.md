@@ -56,7 +56,7 @@ npm install
 
 ### 2. Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My Node.js App")
@@ -94,7 +94,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker URL: wss://mqtt.tesaiot.com:8085/mqtt
+  Broker URL: wss://mqtt.tesaiot.dev:8085/mqtt
   Client ID: tesaiot-nodejs-1738678800000
   Token: tesa_mqtt_yourorg_...xxxx
 
@@ -129,7 +129,7 @@ nodejs/
 | Environment Variable    | Default                            | Description                   |
 | ----------------------- | ---------------------------------- | ----------------------------- |
 | `MQTT_API_TOKEN`        | (required)                         | Your MQTT API token           |
-| `MQTT_BROKER_URL`       | `wss://mqtt.tesaiot.com:8085/mqtt` | WSS broker URL                |
+| `MQTT_BROKER_URL`       | `wss://mqtt.tesaiot.dev:8085/mqtt` | WSS broker URL                |
 | `MQTT_TOPIC`            | `device/+/telemetry/#`             | Topic to subscribe            |
 | `MQTT_CLIENT_ID`        | Auto-generated                     | Unique client identifier      |
 | `MQTT_RECONNECT_PERIOD` | `5000`                             | Reconnect interval (ms)       |

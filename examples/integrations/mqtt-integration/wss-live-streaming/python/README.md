@@ -55,7 +55,7 @@ pip install -r requirements.txt
 
 ### 3. Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My Python App")
@@ -93,7 +93,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker: mqtt.tesaiot.com:8085
+  Broker: mqtt.tesaiot.dev:8085
   Path: /mqtt
   Client ID: tesaiot-python-1738678800
   Token: tesa_mqtt_yourorg_...xxxx
@@ -130,7 +130,7 @@ python/
 | Environment Variable | Default                            | Description              |
 | -------------------- | ---------------------------------- | ------------------------ |
 | `MQTT_API_TOKEN`     | (required)                         | Your MQTT API token      |
-| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.com:8085/mqtt` | WSS broker URL           |
+| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.dev:8085/mqtt` | WSS broker URL           |
 | `MQTT_TOPIC`         | `device/+/telemetry/#`             | Topic to subscribe       |
 | `MQTT_CLIENT_ID`     | Auto-generated                     | Unique client identifier |
 
@@ -176,7 +176,7 @@ MQTT_TOPIC=device/5a96f40c-1762-4ff3-b570-bdf809e5e695/telemetry/#
 | `Invalid token format`           | Token must start with `tesa_mqtt_`                    |
 | `Connection refused`             | Check network and firewall settings                   |
 | `Authentication failed`          | Verify token is not expired                           |
-| `SSL: CERTIFICATE_VERIFY_FAILED` | Update CA certificates or set `CERT_NONE` for testing |
+| `SSL: CERTIFICATE_VERIFY_FAILED` | Use the `ca-chain.pem` from your bundle |
 | `No messages received`           | Confirm devices are publishing                        |
 
 ## Dependencies

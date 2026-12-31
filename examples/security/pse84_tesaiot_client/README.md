@@ -291,7 +291,7 @@ Edit `proj_cm33_ns/wifi_config.h`:
 Edit `proj_cm33_ns/mqtt_client_config.h`:
 
 ```c
-#define MQTT_BROKER_ADDRESS     "mqtt.tesaiot.com"
+#define MQTT_BROKER_ADDRESS     "mqtt.tesaiot.dev"
 #define MQTT_PORT               8883
 #define MQTT_SECURE_CONNECTION  1
 ```
@@ -435,7 +435,7 @@ pse84_trustm_tesaiot_mqtt_mTLS/
 | PSoC Edge E84 Datasheet | [Infineon](https://www.infineon.com/psoc-edge) |
 | OPTIGA Trust M Datasheet | [Infineon](https://www.infineon.com/optiga-trust-m) |
 | ModusToolbox | [Download](https://www.infineon.com/modustoolbox) |
-| TESAIoT Platform | [tesaiot.com](https://tesaiot.com) |
+| TESAIoT Platform | [www.tesaiot.com](https://www.tesaiot.com) |
 
 ---
 

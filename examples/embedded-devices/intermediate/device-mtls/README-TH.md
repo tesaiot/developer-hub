@@ -19,7 +19,7 @@
 - รัน `make prepare` เพื่อซิงค์ไฟล์มายัง `./certs_credentials`
 - รันทดสอบ 2 นาที (ส่งทุก 10 วินาที):
   - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com:9444 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
-  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
 
 ## โครงสร้างไดเรกทอรี
 
@@ -83,7 +83,7 @@ CERTS_DIR=./certs_credentials \
 
 ```bash
 COMM_MODE=MQTTS \
-MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 \
+MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```
@@ -139,7 +139,7 @@ CERTS_DIR=./certs_credentials \
   - คำสั่ง: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com:9444 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
   - หมายเหตุ: ใช้ client cert/key; TLS verification ผ่าน system trust (public CA) สำเร็จ
 - MQTTS mTLS (port 8883): OK. ส่งทุก 10 วินาที นาน 2 นาที
-  - คำสั่ง: `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.com --port 8883 --period 2 --interval 10`
+  - คำสั่ง: `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.dev --port 8883 --period 2 --interval 10`
   - หมายเหตุ: TLS handshake และ PUBACK received (QoS1) ทุกรอบ
 
 ## ข้อแนะนำ

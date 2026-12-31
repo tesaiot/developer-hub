@@ -111,7 +111,7 @@ PORT=8000
 # MODEL_PATH=/models/my_model.pkl
 
 # TESAIoT Platform Integration (optional)
-# TESAIOT_API_URL=https://admin.tesaiot.com/api/v1
+# TESAIOT_API_URL=https://admin.tesaiot.dev/api/v1
 # TESAIOT_API_KEY=tesa_ak_your_api_key_here
 ```
 
@@ -119,7 +119,7 @@ PORT=8000
 
 To integrate with TESAIoT Platform:
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Settings** > **API Keys**
 3. Click **Create API Key** with required scopes:
    - `devices:read`
@@ -128,7 +128,7 @@ To integrate with TESAIoT Platform:
 4. Copy the generated API Key (starts with `tesa_ak_`)
 5. Add to `.env`:
    ```env
-   TESAIOT_API_URL=https://admin.tesaiot.com/api/v1
+   TESAIOT_API_URL=https://admin.tesaiot.dev/api/v1
    TESAIOT_API_KEY=tesa_ak_your_api_key_here
    ```
 

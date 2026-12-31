@@ -10,7 +10,7 @@
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
 //!     let client = AnalyticsClient::new(
-//!         "https://admin.tesaiot.com/api/v1/bdh-ai",
+//!         "https://admin.tesaiot.dev/api/v1/bdh-ai",
 //!         "your_jwt_token"
 //!     )?;
 //!
@@ -324,7 +324,7 @@ impl AnalyticsClient {
     /// Create client from environment variables
     pub fn from_env() -> Result<Self> {
         let base_url = std::env::var("TESAIOT_API_URL")
-            .unwrap_or_else(|_| "https://admin.tesaiot.com/api/v1/bdh-ai".to_string());
+            .unwrap_or_else(|_| "https://admin.tesaiot.dev/api/v1/bdh-ai".to_string());
         let api_token = std::env::var("TESAIOT_API_TOKEN")
             .map_err(|_| AnalyticsError::Config("TESAIOT_API_TOKEN not set".to_string()))?;
 

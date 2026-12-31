@@ -255,6 +255,7 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6...
 ### WebSocket Authentication
 
 ```javascript
+// Not available at this time: this secure WebSocket address does not connect.
 const ws = new WebSocket("wss://mqtt.tesaiot.com/ws");
 ws.onopen = () => {
   ws.send(

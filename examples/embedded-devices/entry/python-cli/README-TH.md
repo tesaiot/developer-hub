@@ -75,10 +75,10 @@ platform-to-application/
 | `TESAIOT_API_KEY` (จำเป็น) | API Key จาก APISIX |
 | `TESAIOT_ORGANIZATION_ID` (ไม่บังคับ) | ใช้กรณีต้องเจาะจงองค์กร |
 | `TESAIOT_USER_EMAIL` (ไม่บังคับ) | สำหรับ header เพิ่มเติม |
-| `TESAIOT_REALTIME_WS_URL` (ไม่บังคับ) | URL สำหรับ real-time telemetry (ค่าเริ่มต้นชี้ไป `wss://admin.tesaiot.com/ws/telemetry`) |
+| `TESAIOT_REALTIME_WS_URL` (ไม่บังคับ) | URL สำหรับ real-time telemetry (ค่าเริ่มต้นชี้ไป `wss://admin.tesaiot.dev/ws/telemetry`) |
 
 ค่าจาก `config.yaml` จะถูกใช้เป็นค่าเริ่มต้น:
-- `api_gateway.base_url` → `https://admin.tesaiot.com/api/v1/external`
+- `api_gateway.base_url` → `https://admin.tesaiot.dev/api/v1/external`
 - `verify_tls` → `true`
 - `default_schema` → `industrial_device`
 
@@ -150,7 +150,7 @@ Telemetry avg msg/min 0.0
 
 ตรวจสอบเองได้ด้วย `curl` (เปลี่ยน `<key>`):
 ```bash
-curl -i https://admin.tesaiot.com/api/v1/external/health \
+curl -i https://admin.tesaiot.dev/api/v1/external/health \
   -H "X-API-Key: <key>"
 ```
 ควรได้ `200` พร้อมข้อมูลสถานะ `{"status":"healthy"}`

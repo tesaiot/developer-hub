@@ -75,7 +75,7 @@ mtls: all
 
 # Run helpers (set CERTS_DIR to your prepared credentials directory)
 RUN_MTLS_BASE ?= https://tesaiot.com:9444
-RUN_MQTT_HOST ?= mqtt.tesaiot.com
+RUN_MQTT_HOST ?= mqtt.tesaiot.dev
 RUN_MQTT_PORT ?= 8883
 
 run: run-https

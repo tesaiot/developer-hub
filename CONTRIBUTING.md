@@ -201,7 +201,7 @@ make test
 - `.env.example` for configuration templates
 - Placeholder values: `your_api_key_here`
 - Generic device IDs: `device-001`
-- Public URLs: `mqtt.tesaiot.com`
+- Public URLs: `mqtt.tesaiot.dev`
 
 ## Review Process
 

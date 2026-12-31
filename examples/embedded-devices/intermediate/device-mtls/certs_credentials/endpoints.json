@@ -1,6 +1,6 @@
 {
   "ingest_base_url": "https://tesaiot.com:9444",
-  "api_base_url": "https://tesaiot.com",
+  "api_base_url": "https://tesaiot.dev",
   "tls": {
     "require_mtls": true,
     "alpn": [

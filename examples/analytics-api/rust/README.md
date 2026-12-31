@@ -28,7 +28,7 @@ use tesaiot_analytics::{AnalyticsClient, TimeRange};
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let client = AnalyticsClient::new(
-        "https://admin.tesaiot.com/api/v1/bdh-ai",
+        "https://admin.tesaiot.dev/api/v1/bdh-ai",
         "your_jwt_token"
     )?;
 
@@ -72,7 +72,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 Set environment variables:
 
 ```bash
-export TESAIOT_API_URL="https://admin.tesaiot.com/api/v1/bdh-ai"
+export TESAIOT_API_URL="https://admin.tesaiot.dev/api/v1/bdh-ai"
 export TESAIOT_API_TOKEN="your_jwt_token"
 ```
 

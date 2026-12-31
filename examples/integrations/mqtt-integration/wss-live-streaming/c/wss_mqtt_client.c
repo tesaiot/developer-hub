@@ -32,11 +32,12 @@
  * Configuration
  * ========================================================================== */
 
-#define DEFAULT_HOST "mqtt.tesaiot.com"
+#define DEFAULT_HOST "mqtt.tesaiot.dev"
 #define DEFAULT_PORT 8085
 #define DEFAULT_TOPIC "device/+/telemetry/#"
 #define KEEPALIVE 60
 #define TOKEN_PREFIX "tesa_mqtt_"
+#define CA_FILE_NAME "ca-chain.pem"
 
 typedef struct
 {
@@ -304,7 +305,7 @@ static int validate_config(const Config *config)
         fprintf(stderr, "\n");
         fprintf(stderr, "Please set MQTT_API_TOKEN environment variable\n");
         fprintf(stderr, "Generate a token from TESAIoT Admin UI:\n");
-        fprintf(stderr, "  1. Login to https://admin.tesaiot.com\n");
+        fprintf(stderr, "  1. Login to https://admin.tesaiot.dev\n");
         fprintf(stderr, "  2. Go to Organization Settings > MQTT API Tokens\n");
         fprintf(stderr, "  3. Click \"Generate New Token\"\n");
         return 0;
@@ -315,6 +316,42 @@ static int validate_config(const Config *config)
         fprintf(stderr, "❌ ERROR: Invalid token format\n");
         fprintf(stderr, "\n");
         fprintf(stderr, "Token should start with \"%s\"\n", TOKEN_PREFIX);
+        return 0;
+    }
+
+    return 1;
+}
+
+/**
+ * Find the CA file: CA_CERT_PATH, or ca-chain.pem next to the program.
+ * Returns 0 with a message when the file cannot be read.
+ */
+static int find_ca_file(const char *program, char *path, size_t size)
+{
+    const char *env = getenv("CA_CERT_PATH");
+    const char *slash = strrchr(program, '/');
+    int len;
+
+    if (env && env[0] != '\0')
+    {
+        len = snprintf(path, size, "%s", env);
+    }
+    else if (slash)
+    {
+        len = snprintf(path, size, "%.*s/%s", (int)(slash - program), program,
+                       CA_FILE_NAME);
+    }
+    else
+    {
+        len = snprintf(path, size, "%s", CA_FILE_NAME);
+    }
+
+    if (len < 0 || (size_t)len >= size || access(path, R_OK) != 0)
+    {
+        fprintf(stderr, "❌ ERROR: CA file not found: %s\n", path);
+        fprintf(stderr, "Copy %s from a credentials bundle downloaded from the\n"
+                        "platform next to the program, or set CA_CERT_PATH.\n",
+                CA_FILE_NAME);
         return 0;
     }
 
@@ -355,7 +392,6 @@ static void display_config(const Config *config)
 int main(int argc, char *argv[])
 {
     (void)argc;
-    (void)argv;
 
     int ret = EXIT_SUCCESS;
 
@@ -364,6 +400,12 @@ int main(int argc, char *argv[])
     /* Load and validate configuration */
     Config config = load_config();
     if (!validate_config(&config))
+    {
+        return EXIT_FAILURE;
+    }
+
+    char ca_file[1024];
+    if (!find_ca_file(argv[0], ca_file, sizeof(ca_file)))
     {
         return EXIT_FAILURE;
     }
@@ -392,7 +434,7 @@ int main(int argc, char *argv[])
     mosquitto_int_option(mosq, MOSQ_OPT_PROTOCOL_VERSION, MQTT_PROTOCOL_V311);
 
     /* Enable TLS for WSS */
-    int tls_ret = mosquitto_tls_set(mosq, NULL, NULL, NULL, NULL, NULL);
+    int tls_ret = mosquitto_tls_set(mosq, ca_file, NULL, NULL, NULL, NULL);
     if (tls_ret != MOSQ_ERR_SUCCESS)
     {
         fprintf(stderr, "❌ TLS setup failed: %s\n", mosquitto_strerror(tls_ret));
@@ -400,8 +442,7 @@ int main(int argc, char *argv[])
         goto cleanup_mosq;
     }
 
-    /* Skip certificate verification for testing (remove in production) */
-    mosquitto_tls_insecure_set(mosq, true);
+    /* The broker certificate and host name are checked (libmosquitto default) */
 
     /* Set credentials */
     mosquitto_username_pw_set(mosq, config.token, config.token);

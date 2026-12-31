@@ -79,7 +79,7 @@ pip install -r requirements.txt
 
 ### Step 1: Download MQTT-QUIC Bundle
 
-1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.com
+1. Login to **TESAIoT Admin Portal**: https://admin.tesaiot.dev
 2. Navigate to **Devices** > Select your device
 3. Go to the **Credentials** tab
 4. Click **Download MQTT-QUIC Server-TLS Bundle**
@@ -116,7 +116,7 @@ Edit `.env` with your credentials:
 
 ```env
 # MQTT Broker Settings
-MQTT_HOST=mqtt.tesaiot.com
+MQTT_HOST=mqtt.tesaiot.dev
 MQTT_PORT=14567
 MQTT_TRANSPORT=quic
 
@@ -148,7 +148,7 @@ python mqtt_quic_aioquic.py
 | Setting | Value |
 |---------|-------|
 | Protocol | MQTT over QUIC |
-| Host | mqtt.tesaiot.com |
+| Host | mqtt.tesaiot.dev |
 | Port | 14567 (UDP) |
 | TLS | 1.3 (built-in) |
 | Auth | Username/Password |
@@ -213,7 +213,7 @@ Uses paho-mqtt library (requires QUIC support build).
 ### Endpoint
 ```
 Protocol: mqtts://
-Host: tesaiot.com
+Host: tesaiot.dev
 Port: 14567
 Transport: QUIC (UDP)
 ```

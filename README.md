@@ -6,6 +6,18 @@
 
 Official integration examples for TESAIoT Platform - a secure, enterprise-grade IoT platform for device management, telemetry, and AI-powered analytics.
 
+## Before you try: what does not work yet
+
+| Example | Today |
+| ------- | ----- |
+| [device-mtls](examples/embedded-devices/intermediate/device-mtls/), HTTPS mode | HTTPS ingest with a client certificate: not available at this time |
+| [rpi_tesaiot_client](examples/security/rpi_tesaiot_client/) | The library and the two ready-built tools carry the old broker address (`mqtt.tesaiot.com`); they do not connect until the library is rebuilt |
+| Ready-built `device_client` in [device-mtls](examples/embedded-devices/intermediate/device-mtls/) and [device-servertls](examples/embedded-devices/entry/device-servertls/) | Carries the old address; run `make` again before use |
+| [live-streaming-dashboard](examples/applications/real-time/live-streaming-dashboard/) (browser, `wss://mqtt.tesaiot.dev:8085`) | The broker certificate comes from the TESAIoT CA; a browser refuses it until that CA is installed |
+| Addresses with no matching service: `/ws/v1/stream/mqtt`, secure WebSocket on port 443, `ws.tesaiot.com`, `staging`, `docs`, `status`, `community` and `ota` hosts | Still written in some documents and samples; they do not connect |
+
+Plain, unencrypted MQTT (port 1883) is not offered on the public broker. Use TLS, or run a broker of your own on your local network.
+
 ## Platform Architecture Overview
 
 All examples connect to TESAIoT Platform's 14 core services. Here's a simplified view:
@@ -148,7 +160,7 @@ All examples connect to TESAIoT Platform's 14 core services. Here's a simplified
 
 ### 1. Get Your Credentials
 
-1. Sign in to your TESAIoT Platform account
+1. Sign in to your TESAIoT Platform account at <https://admin.tesaiot.dev> (for an account, ask your course or project lead)
 2. Create an organization
 3. Register a device
 4. Download credentials bundle (choose based on your example):

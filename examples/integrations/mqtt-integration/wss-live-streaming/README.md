@@ -11,10 +11,10 @@ This collection provides production-ready examples for connecting to the TESAIoT
 | Property | Value                              |
 | -------- | ---------------------------------- |
 | Protocol | WSS (WebSocket Secure)             |
-| Host     | `mqtt.tesaiot.com`                 |
+| Host     | `mqtt.tesaiot.dev`                 |
 | Port     | `8085`                             |
 | Path     | `/mqtt`                            |
-| Full URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| Full URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 
 ### Authentication
 
@@ -40,7 +40,7 @@ Third-party applications authenticate using **MQTT API Tokens** generated from t
 
 ### Step 1: Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin Portal](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin Portal](https://admin.tesaiot.dev)
 2. Navigate to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My Streaming App")

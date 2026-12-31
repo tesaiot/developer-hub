@@ -37,7 +37,7 @@
  * ============================================================================= */
 
 /* Production server */
-#define OTA_SERVER_HOST         "admin.tesaiot.com"
+#define OTA_SERVER_HOST         "admin.tesaiot.dev"
 #define OTA_SERVER_PORT         443
 #define OTA_USE_TLS             1
 

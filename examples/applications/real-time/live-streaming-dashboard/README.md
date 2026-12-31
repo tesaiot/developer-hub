@@ -24,7 +24,7 @@ Real-time MQTT telemetry visualization dashboard for TESAIoT Platform. Stream an
 
 ### Get Your MQTT Token
 
-1. Log in to [TESAIoT Admin Portal](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin Portal](https://admin.tesaiot.dev)
 2. Navigate to **Settings → MQTT API Tokens**
 3. Click **Create Token**
 4. Copy the generated token (format: `tesa_mqtt_<org>_<32chars>`)
@@ -78,7 +78,7 @@ cp .env.example .env
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `VITE_MQTT_BROKER_URL` | WSS MQTT broker URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| `VITE_MQTT_BROKER_URL` | WSS MQTT broker URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 | `VITE_MQTT_TOPIC` | Telemetry topic pattern | `device/+/telemetry/#` |
 
 ### Chart Series

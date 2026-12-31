@@ -31,7 +31,7 @@ Node.js client for real-time telemetry streaming from TESAIoT Platform via WebSo
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  WSS Endpoint: wss://mqtt.tesaiot.com:8085/mqtt                 │
+│  WSS Endpoint: wss://mqtt.tesaiot.dev:8085/mqtt                 │
 │  ├── Token Validation                                           │
 │  │   └── Verify tesa_mqtt_* format token                        │
 │  ├── Topic Authorization                                        │
@@ -67,7 +67,7 @@ Node.js client for real-time telemetry streaming from TESAIoT Platform via WebSo
 │    username: token,           // Token as username              │
 │    password: token,           // Token as password              │
 │    clientId: 'tesaiot-...',   // Unique per connection          │
-│    rejectUnauthorized: false, // For self-signed certs          │
+│    ca: brokerCa(),            // TESAIoT CA file              │
 │    reconnectPeriod: 5000,     // 5 second reconnect             │
 │    connectTimeout: 30000,     // 30 second timeout              │
 │    keepalive: 60,             // 60 second keepalive            │
@@ -183,7 +183,7 @@ function processTelemetry(deviceId, sensorType, data) {
 | Error | Meaning | Solution |
 |-------|---------|----------|
 | `Not authorized` | Invalid/expired token | Regenerate token |
-| `unable to verify certificate` | SSL cert issue | Set `rejectUnauthorized: false` or install CA |
+| `unable to verify certificate` | SSL cert issue | Provide the TESAIoT `ca-chain.pem` |
 | `ECONNREFUSED` | Broker unreachable | Check network/firewall |
 | `ETIMEDOUT` | Connection timeout | Increase `connectTimeout` |
 

@@ -123,7 +123,7 @@ static int demo_app_config_storage(void)
 
     const char *config_json =
         "{"
-        "\"mqtt_broker\":\"mqtt.tesaiot.com\","
+        "\"mqtt_broker\":\"mqtt.tesaiot.dev\","
         "\"mqtt_port\":8883,"
         "\"report_interval_sec\":60,"
         "\"sensor_thresholds\":{\"temp_max\":45.0,\"humidity_min\":20.0},"

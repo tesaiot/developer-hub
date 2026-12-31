@@ -10,7 +10,7 @@
     "id": "tesaiot-mqtt-broker",
     "type": "mqtt-broker",
     "name": "TESAIoT WSS Broker",
-    "broker": "mqtt.tesaiot.com",
+    "broker": "mqtt.tesaiot.dev",
     "port": "8085",
     "tls": true,
     "protocolVersion": "4",
@@ -116,7 +116,7 @@
     "type": "comment",
     "z": "tesaiot-wss-flow",
     "name": "📋 Setup Instructions",
-    "info": "## TESAIoT WSS Live Streaming\n\n### Setup\n1. Double-click the **TESAIoT WSS Broker** config node\n2. Go to **Security** tab\n3. Enter your MQTT API token as both Username and Password\n4. Click **Update** then **Done**\n5. Click **Deploy**\n\n### Get Token\n1. Login to https://admin.tesaiot.com\n2. Go to Organization Settings > MQTT API Tokens\n3. Generate New Token\n4. Copy the token (format: tesa_mqtt_xxx)\n\n### View Messages\nOpen the Debug sidebar (Ctrl+G, D) to see incoming telemetry.",
+    "info": "## TESAIoT WSS Live Streaming\n\n### Setup\n1. Double-click the **TESAIoT WSS Broker** config node\n2. Go to **Security** tab\n3. Enter your MQTT API token as both Username and Password\n4. Click **Update** then **Done**\n5. Click **Deploy**\n\n### Get Token\n1. Login to https://admin.tesaiot.dev\n2. Go to Organization Settings > MQTT API Tokens\n3. Generate New Token\n4. Copy the token (format: tesa_mqtt_xxx)\n\n### View Messages\nOpen the Debug sidebar (Ctrl+G, D) to see incoming telemetry.",
     "x": 150,
     "y": 40,
     "wires": []

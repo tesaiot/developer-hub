@@ -74,7 +74,7 @@ nodered-to-platform/
 
 ## 5. การแก้ปัญหา
 
-- หาก dashboard ไม่แสดงข้อมูล ตรวจสอบให้แน่ใจว่าเชื่อมต่อพอร์ต 1880, 1883/8883 ได้ และ API key ถูกต้อง
+- หาก dashboard ไม่แสดงข้อมูล ตรวจสอบให้แน่ใจว่าเชื่อมต่อพอร์ต 1880, 8883 (MQTT แบบ TLS; broker สาธารณะไม่รับพอร์ต 1883) ได้ และ API key ถูกต้อง
 - ถ้าแดชบอร์ดยังว่าง ให้ import flow ใหม่ เพราะ `ui-template` จะเรนเดอร์ HTML จาก `msg.payload`
 - หาก build ไม่ผ่าน ให้รัน `npm install` และตรวจสอบว่า Node เวอร์ชัน ≥ 18.18
 
@@ -84,7 +84,7 @@ nodered-to-platform/
 
 - [Node-RED Creating Nodes](https://nodered.org/docs/creating-nodes/) – เอกสารทางการของ Node-RED สำหรับสร้างและเผยแพร่โหนดใหม่
 - [FlowFuse Dashboard Docs](https://dashboard.flowfuse.com/) – สารานุกรม component ของ FlowFuse พร้อมตัวอย่างการจัดเลย์เอาต์
-- [TESAIoT Admin UI](https://admin.tesaiot.com/) – เข้าระบบ TESAIoT Admin UI เพื่อดาวน์โหลด credential bundle สำหรับใช้งานกับตัวอย่างนี้
+- [TESAIoT Admin UI](https://admin.tesaiot.dev/) – เข้าระบบ TESAIoT Admin UI เพื่อดาวน์โหลด credential bundle สำหรับใช้งานกับตัวอย่างนี้
 
 ---
 

@@ -19,7 +19,7 @@ async function basicExample() {
     console.log('='.repeat(60));
 
     const client = new AnalyticsClient({
-        baseUrl: process.env.TESAIOT_API_URL || 'https://admin.tesaiot.com/api/v1/bdh-ai',
+        baseUrl: process.env.TESAIOT_API_URL || 'https://admin.tesaiot.dev/api/v1/bdh-ai',
         apiToken: process.env.TESAIOT_API_TOKEN
     });
 

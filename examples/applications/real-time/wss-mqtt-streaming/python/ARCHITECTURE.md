@@ -30,7 +30,7 @@ Python client for real-time telemetry streaming from TESAIoT Platform via WebSoc
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  WSS Endpoint: wss://mqtt.tesaiot.com:8085/mqtt                 │
+│  WSS Endpoint: wss://mqtt.tesaiot.dev:8085/mqtt                 │
 │  ├── Token Validation                                           │
 │  │   └── Verify tesa_mqtt_* format token                        │
 │  ├── Topic Authorization                                        │
@@ -64,9 +64,9 @@ Python client for real-time telemetry streaming from TESAIoT Platform via WebSoc
 │                    WSS Connection Setup                          │
 │  1. Parse broker URL (host, port, path)                         │
 │  2. Create paho.mqtt.Client with WebSocket transport            │
-│  3. Configure TLS (CERT_NONE for self-signed)                   │
+│  3. Configure TLS (check against TESAIoT CA)                     │
 │  4. Set username/password (both = token)                        │
-│  5. Connect to mqtt.tesaiot.com:8085/mqtt                       │
+│  5. Connect to mqtt.tesaiot.dev:8085/mqtt                       │
 └─────────────────────────────────────────────────────────────────┘
                  │
                  ▼
@@ -182,5 +182,5 @@ def process_telemetry(self, device_id: str, sensor_type: str, data: Any):
 | Error Code | Meaning | Solution |
 |------------|---------|----------|
 | 5 | Not authorized | Check token validity |
-| SSL Error | Certificate verify failed | Install CA certs or use CERT_NONE |
+| SSL Error | Certificate verify failed | Provide the TESAIoT ca-chain.pem |
 | Timeout | Connection timeout | Check network/firewall |

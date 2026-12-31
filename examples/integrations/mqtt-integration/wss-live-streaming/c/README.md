@@ -2,6 +2,12 @@
 
 This example demonstrates how to connect to the TESAIoT MQTT broker via WebSocket Secure (WSS) and subscribe to device telemetry data using C with libmosquitto.
 
+## Limit: this program does not use WebSocket yet
+
+It speaks MQTT directly over TLS, and port 8085 expects a WebSocket. It checks the broker certificate against `ca-chain.pem`, but it cannot receive data from port 8085 as written. Use the Python or Node.js client for now.
+
+Put `ca-chain.pem` (from a credentials bundle downloaded from the platform) next to the program, or set `CA_CERT_PATH`.
+
 ## Prerequisites
 
 | Item           | Version | Description                                |
@@ -50,7 +56,7 @@ export LIBRARY_PATH=$(brew --prefix mosquitto)/lib
 
 ### 2. Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My C App")
@@ -98,7 +104,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Host: mqtt.tesaiot.com
+  Host: mqtt.tesaiot.dev
   Port: 8085
   Client ID: tesaiot-c-1738678800
   Token: tesa_mqtt_yourorg_...xxxx
@@ -126,7 +132,7 @@ c/
 | Environment Variable | Default                | Description         |
 | -------------------- | ---------------------- | ------------------- |
 | `MQTT_API_TOKEN`     | (required)             | Your MQTT API token |
-| `MQTT_HOST`          | `mqtt.tesaiot.com`     | MQTT broker host    |
+| `MQTT_HOST`          | `mqtt.tesaiot.dev`     | MQTT broker host    |
 | `MQTT_PORT`          | `8085`                 | WSS port            |
 | `MQTT_TOPIC`         | `device/+/telemetry/#` | Topic to subscribe  |
 
@@ -179,7 +185,7 @@ void on_message(struct mosquitto *mosq, void *userdata,
 | `MQTT_API_TOKEN is required`         | Set token in `.env` or environment |
 | `mosquitto.h not found`              | Install `libmosquitto-dev`         |
 | `undefined reference to mosquitto_*` | Link with `-lmosquitto`            |
-| `SSL handshake failed`               | Update CA certificates             |
+| `SSL handshake failed`               | Use the `ca-chain.pem` of your bundle |
 | `Connection refused`                 | Check firewall and network         |
 
 ## Dependencies

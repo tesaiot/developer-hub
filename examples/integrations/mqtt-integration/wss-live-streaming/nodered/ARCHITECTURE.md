@@ -46,7 +46,7 @@ Visual flow-based MQTT client using Node-RED's built-in MQTT nodes for real-time
     {
       "type": "mqtt-broker",
       "name": "TESAIoT WSS",
-      "broker": "mqtt.tesaiot.com",
+      "broker": "mqtt.tesaiot.dev",
       "port": 8085,
       "tls": true,
       "protocol": "mqtt"
@@ -116,7 +116,7 @@ Visual flow-based MQTT client using Node-RED's built-in MQTT nodes for real-time
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │  Connection Tab:                                            │
-│  ├─ Server: mqtt.tesaiot.com                                │
+│  ├─ Server: mqtt.tesaiot.dev                                │
 │  ├─ Port: 8085                                              │
 │  ├─ Connect automatically: ✓                                │
 │  ├─ Use TLS: ✓                                              │

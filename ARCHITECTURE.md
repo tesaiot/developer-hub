@@ -314,8 +314,8 @@ This document provides a comprehensive overview of how all 22 Open Source Exampl
 │  ┌─────────────────────┐ ┌─────────────────────┐ ┌─────────────────────┐            │
 │  │   Device Certs      │ │   Server Certs      │ │   Runtime Certs     │            │
 │  │                     │ │                     │ │                     │            │
-│  │ • client_cert.pem   │ │ • mqtt.tesaiot.com  │ │ • PSoC Edge         │            │
-│  │ • client_key.pem    │ │ • admin.tesaiot.com │ │ • Trust M CSR       │            │
+│  │ • client_cert.pem   │ │ • mqtt.tesaiot.dev  │ │ • PSoC Edge         │            │
+│  │ • client_key.pem    │ │ • admin.tesaiot.dev │ │ • Trust M CSR       │            │
 │  │ • Validity: 1 year  │ │ • Validity: 1 year  │ │ • Validity: 1 year  │            │
 │  └─────────────────────┘ └─────────────────────┘ └─────────────────────┘            │
 │                                                                                     │
@@ -366,8 +366,8 @@ This document provides a comprehensive overview of how all 22 Open Source Exampl
 │  │  WSS          │  WebSocket Secure │  Real-time streaming                    │   │
 │  │                                                                             │   │
 │  │  Endpoints:                                                                 │   │
-│  │  • https://admin.tesaiot.com/api/v1/*         REST API                      │   │
-│  │  • https://admin.tesaiot.com/                 Admin UI                      │   │
+│  │  • https://admin.tesaiot.dev/api/v1/*         REST API                      │   │
+│  │  • https://admin.tesaiot.dev/                 Admin UI                      │   │
 │  │  • wss://admin.tesaiot.com/ws/v1/*            WebSocket                     │   │
 │  │                                                                             │   │
 │  │  Note: HTTP requests are automatically redirected to HTTPS.                 │   │
@@ -605,7 +605,7 @@ This document provides a comprehensive overview of how all 22 Open Source Exampl
 
 ### 2. Download Credentials
 
-1. Login to https://admin.tesaiot.com
+1. Login to https://admin.tesaiot.dev
 2. Navigate to **Devices** → Select device → **Credentials**
 3. Download appropriate bundle for your example
 4. Extract to example's `certs_credentials/` folder

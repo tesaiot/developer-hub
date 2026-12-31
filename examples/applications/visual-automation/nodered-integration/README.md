@@ -86,8 +86,8 @@ nodered-to-platform/
 
 ## 5. Troubleshooting / การแก้ปัญหา
 
-- 🇬🇧 **gRPC/WebSocket issues** – ensure ports 1880 (Node-RED) and 1883/8883 (MQTT) are reachable; the flow defaults to the production endpoints.
-  🇹🇭 หาก dashboard ไม่แสดงข้อมูล ตรวจสอบให้แน่ใจว่าเชื่อมต่อพอร์ต 1880, 1883/8883 ได้ และ API key ถูกต้อง
+- 🇬🇧 **gRPC/WebSocket issues** – ensure ports 1880 (Node-RED) and 8883 (MQTT over TLS; the public broker does not accept plain port 1883) are reachable; the flow defaults to the production endpoints.
+  🇹🇭 หาก dashboard ไม่แสดงข้อมูล ตรวจสอบให้แน่ใจว่าเชื่อมต่อพอร์ต 1880, 8883 (MQTT แบบ TLS; broker สาธารณะไม่รับพอร์ต 1883) ได้ และ API key ถูกต้อง
 - 🇬🇧 **Flow remains blank** – re-import `tesaiot-flow.json` after pulling updates; the `ui-template` widgets rely on `msg.payload`.
   🇹🇭 ถ้าแดชบอร์ดยังว่าง ให้ import flow ใหม่ เพราะ `ui-template` จะเรนเดอร์ HTML จาก `msg.payload`
 - 🇬🇧 **TypeScript build fails** – run `npm install` again and confirm Node ≥ 18.18; the repo uses `esbuild` within the build script.
@@ -101,7 +101,7 @@ nodered-to-platform/
   🇹🇭 เอกสารทางการของ Node-RED สำหรับสร้างและเผยแพร่โหนดใหม่
 - 🇬🇧 [FlowFuse Dashboard Docs](https://dashboard.flowfuse.com/) – component reference and layout best practices
   🇹🇭 สารานุกรม component ของ FlowFuse พร้อมตัวอย่างการจัดเลย์เอาต์
-- 🇬🇧 [TESAIoT Admin UI](https://admin.tesaiot.com/) – authenticate to download credential bundles used throughout this sample
+- 🇬🇧 [TESAIoT Admin UI](https://admin.tesaiot.dev/) – authenticate to download credential bundles used throughout this sample
   🇹🇭 เข้าระบบ TESAIoT Admin UI เพื่อดาวน์โหลด credential bundle สำหรับใช้งานกับตัวอย่างนี้
 
 ---

@@ -74,7 +74,7 @@ import paho.mqtt.client as mqtt
 client = mqtt.Client(transport="websockets")
 client.tls_set()
 client.username_pw_set(username=org_token)
-client.connect("mqtt.tesaiot.com", 8085)
+client.connect("mqtt.tesaiot.dev", 8085)
 
 client.subscribe("device/+/telemetry/#")
 
@@ -95,7 +95,7 @@ nodejs/
 ```javascript
 const mqtt = require('mqtt');
 
-const client = mqtt.connect('wss://mqtt.tesaiot.com:8085/mqtt', {
+const client = mqtt.connect('wss://mqtt.tesaiot.dev:8085/mqtt', {
   username: org_token,
   password: ''
 });

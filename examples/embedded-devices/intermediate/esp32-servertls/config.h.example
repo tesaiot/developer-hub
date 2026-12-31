@@ -19,7 +19,7 @@
 // ======================
 // MQTT Configuration
 // ======================
-#define MQTT_HOST "mqtt.tesaiot.com"
+#define MQTT_HOST "mqtt.tesaiot.dev"
 #define MQTT_PORT 8884  // Server TLS port
 
 // Device credentials (from TESAIoT Admin UI)

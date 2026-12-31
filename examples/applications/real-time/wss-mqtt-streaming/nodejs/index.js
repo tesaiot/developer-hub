@@ -18,6 +18,19 @@
 
 require('dotenv').config();
 const mqtt = require('mqtt');
+const fs = require('fs');
+const path = require('path');
+
+// The TESAIoT CA file. Without it the program stops; it never connects unchecked.
+function brokerCa() {
+  const file = process.env.CA_CERT_PATH || path.join(__dirname, 'ca-chain.pem');
+  if (!fs.existsSync(file)) {
+    console.error(`ERROR: CA file not found: ${file}`);
+    console.error('Copy ca-chain.pem from a credentials bundle downloaded from the platform next to index.js, or set CA_CERT_PATH.');
+    process.exit(1);
+  }
+  return fs.readFileSync(file);
+}
 
 // Configuration from environment variables
 const config = {
@@ -26,7 +39,7 @@ const config = {
   token: process.env.MQTT_API_TOKEN || '',
 
   // WSS Broker URL
-  brokerUrl: process.env.MQTT_BROKER_URL || 'wss://mqtt.tesaiot.com:8085/mqtt',
+  brokerUrl: process.env.MQTT_BROKER_URL || 'wss://mqtt.tesaiot.dev:8085/mqtt',
 
   // Topics to subscribe (default: all devices in organization)
   // Use specific device ID for single device: device/<device_id>/telemetry/#
@@ -67,7 +80,7 @@ const client = mqtt.connect(config.brokerUrl, {
   username: config.token,
   password: config.token,  // Same value for both username and password
   clientId: config.clientId,
-  rejectUnauthorized: false,  // Set to true in production with proper CA certs
+  ca: brokerCa(),  // the broker certificate is checked against this file
   reconnectPeriod: config.reconnectPeriod,
   connectTimeout: config.connectTimeout,
   keepalive: config.keepalive,

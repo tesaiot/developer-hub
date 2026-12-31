@@ -51,7 +51,7 @@ open http://localhost:1880
 
 ## Generate MQTT API Token
 
-1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.com)
+1. Log in to [TESAIoT Admin UI](https://admin.tesaiot.dev)
 2. Go to **Organization Settings** > **MQTT API Tokens**
 3. Click **Generate New Token**
 4. Enter a label (e.g., "My Node-RED App")
@@ -73,7 +73,7 @@ open http://localhost:1880
 1. Double-click the **mqtt in** node
 2. Click the pencil icon next to **Server** to edit
 3. Set the following:
-   - **Server**: `mqtt.tesaiot.com`
+   - **Server**: `mqtt.tesaiot.dev`
    - **Port**: `8085`
    - **Connect automatically**: ✅
    - **Use TLS**: ✅

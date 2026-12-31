@@ -62,7 +62,7 @@ Open **Sketch** → **Include Library** → **Manage Libraries** and install:
 #define WIFI_PASSWORD "your-wifi-password"
 
 // MQTT Configuration
-#define MQTT_HOST "mqtt.tesaiot.com"
+#define MQTT_HOST "mqtt.tesaiot.dev"
 #define MQTT_PORT 8884
 #define DEVICE_ID "your-device-id"
 #define MQTT_USERNAME "your-device-id"

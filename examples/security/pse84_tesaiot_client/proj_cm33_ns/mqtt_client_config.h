@@ -175,7 +175,7 @@
 #ifdef USE_LOCAL_MOSQUITTO
 #define MQTT_BROKER_ADDRESS               LOCAL_MOSQUITTO_IP
 #else
-#define MQTT_BROKER_ADDRESS               "mqtt.tesaiot.com"
+#define MQTT_BROKER_ADDRESS               "mqtt.tesaiot.dev"
 #endif
 
 #ifdef USE_SERVER_TLS_MODE
@@ -324,7 +324,7 @@
 #ifdef USE_LOCAL_MOSQUITTO
 #define MQTT_SNI_HOSTNAME                 "localhost"
 #else
-#define MQTT_SNI_HOSTNAME                 "mqtt.tesaiot.com"
+#define MQTT_SNI_HOSTNAME                 "mqtt.tesaiot.dev"
 #endif
 
 /* A Network buffer is allocated for sending and receiving MQTT packets over

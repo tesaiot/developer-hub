@@ -25,7 +25,7 @@ This **advanced example** extends entry-level Example #10 (`mqtt-quic-c`) with p
 If QUIC (UDP port 14567) is blocked by firewall, automatically falls back to TCP+TLS (port 8884):
 
 ```
-[INFO] Attempting QUIC connection to mqtt.tesaiot.com:14567...
+[INFO] Attempting QUIC connection to mqtt.tesaiot.dev:14567...
 [WARN] QUIC connection timeout after 5000 ms
 [INFO] QUIC unavailable, trying TCP+TLS...
 [INFO] TCP+TLS fallback connection successful
@@ -176,7 +176,7 @@ python mqtt_quic_advanced.py <device_id> <password>
 
 ### 1. Download Bundle from TESAIoT Admin UI
 
-1. Navigate to your device in the Admin UI (https://admin.tesaiot.com)
+1. Navigate to your device in the Admin UI (https://admin.tesaiot.dev)
 2. Go to **Credentials** tab
 3. Click **Download MQTT-QUIC Server-TLS Bundle**
 4. Extract to this directory
@@ -259,7 +259,7 @@ gcc -o mqtt_quic_advanced mqtt_quic_advanced.c \
 [INFO] Primary: QUIC (UDP port 14567)
 [INFO] Fallback: TCP+TLS (port 8884)
 
-[INFO] Attempting QUIC connection to mqtt.tesaiot.com:14567...
+[INFO] Attempting QUIC connection to mqtt.tesaiot.dev:14567...
 [INFO] QUIC connection successful (0-RTT: disabled)
 [INFO] Session ticket saved for 0-RTT reconnection
 
@@ -317,11 +317,11 @@ mqtt_quic_advanced.c (850+ lines)
 
 ```c
 // QUIC Configuration (Primary)
-#define QUIC_BROKER_HOST    "mqtt.tesaiot.com"
+#define QUIC_BROKER_HOST    "mqtt.tesaiot.dev"
 #define QUIC_BROKER_PORT    14567
 
 // TCP+TLS Configuration (Fallback)
-#define TCP_BROKER_HOST     "mqtt.tesaiot.com"
+#define TCP_BROKER_HOST     "mqtt.tesaiot.dev"
 #define TCP_BROKER_PORT     8884
 
 // Timing
@@ -372,7 +372,7 @@ For a working QUIC client implementation, consider using the **Python version** 
 
 ```bash
 # Check if UDP 14567 is reachable
-nc -vuz mqtt.tesaiot.com 14567
+nc -vuz mqtt.tesaiot.dev 14567
 
 # If corporate firewall blocks UDP, TCP fallback is correct behavior
 ```

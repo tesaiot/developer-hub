@@ -15,7 +15,7 @@ Quick reference for TESAIoT Platform APIs used in the examples.
 
 | Parameter | Value |
 |-----------|-------|
-| Broker | `mqtt.tesaiot.com` |
+| Broker | `mqtt.tesaiot.dev` |
 | TLS Port | `8883` |
 | WSS Port | `8085` |
 | Protocol | MQTT 3.1.1 / 5.0 |
@@ -80,7 +80,7 @@ device/{device_id}/events/{event_type}
 ### Base URL
 
 ```
-https://admin.tesaiot.com/api/v1
+https://admin.tesaiot.dev/api/v1
 ```
 
 ### Authentication
@@ -170,7 +170,7 @@ Response:
 ### Streaming Endpoint
 
 ```
-wss://mqtt.tesaiot.com:8085/mqtt
+wss://mqtt.tesaiot.dev:8085/mqtt
 ```
 
 ### MQTT over WebSocket
@@ -180,7 +180,7 @@ Use mqtt.js library for browser connections:
 ```javascript
 import mqtt from 'mqtt';
 
-const client = mqtt.connect('wss://mqtt.tesaiot.com:8085/mqtt', {
+const client = mqtt.connect('wss://mqtt.tesaiot.dev:8085/mqtt', {
   username: 'tesa_mqtt_your-org_token...',
   password: '',
   protocolVersion: 5,
@@ -215,7 +215,7 @@ tesa_mqtt_acme-corp_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6
 
 ### Obtaining Tokens
 
-1. Log in to [Admin Portal](https://admin.tesaiot.com)
+1. Log in to [Admin Portal](https://admin.tesaiot.dev)
 2. Navigate to **Settings → MQTT API Tokens**
 3. Click **Create Token**
 4. Set permissions and expiration

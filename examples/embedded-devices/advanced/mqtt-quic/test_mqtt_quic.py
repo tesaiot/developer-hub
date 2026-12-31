@@ -34,7 +34,7 @@ if not env_file.exists():
 load_dotenv(env_file)
 
 # Read configuration from .env
-MQTT_HOST = os.getenv('MQTT_HOST', 'mqtt.tesaiot.com')
+MQTT_HOST = os.getenv('MQTT_HOST', 'mqtt.tesaiot.dev')
 MQTT_PORT = int(os.getenv('MQTT_PORT', '14567'))
 MQTT_USERNAME = os.getenv('MQTT_USERNAME')
 MQTT_PASSWORD = os.getenv('MQTT_PASSWORD')
