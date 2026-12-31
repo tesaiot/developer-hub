@@ -37,7 +37,7 @@ async def get_latency_stats(hours: int = 24) -> dict:
     Returns:
         dict with latency statistics and per-device breakdown
     """
-    async with httpx.AsyncClient(verify=False, timeout=30.0) as client:
+    async with httpx.AsyncClient(timeout=30.0) as client:
         response = await client.get(
             f"{API_BASE_URL}/connectivity/latency",
             params={"hours": hours},

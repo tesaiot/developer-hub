@@ -143,8 +143,7 @@ class AnalyticsClient:
                 "X-API-KEY": self.api_token,
                 "Content-Type": "application/json"
             },
-            timeout=timeout,
-            verify=False  # Skip TLS verification for testing
+            timeout=timeout
         )
 
     async def close(self):

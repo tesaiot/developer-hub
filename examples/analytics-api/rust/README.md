@@ -1,5 +1,7 @@
 # Rust Analytics API Client
 
+> **Analytics with an API key: not available at this time.**
+
 A type-safe Rust client for the TESAIoT BDH AI Analytics API.
 
 ## Features

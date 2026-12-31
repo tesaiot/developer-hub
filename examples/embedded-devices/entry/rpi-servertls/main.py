@@ -141,8 +141,7 @@ def run_https_mode(config: dict, interval: int):
     # Initialize clients
     https_client = HTTPSClient(
         base_url=config['api_base_url'],
-        api_key=config['api_key'],
-        ca_cert_path=config['ca_cert_path']
+        api_key=config['api_key']  # HTTPS uses the public certificate store
     )
 
     sensor = SensorSimulator()

@@ -25,6 +25,7 @@ import sys
 import json
 import struct
 import asyncio
+import os
 import ssl
 import random
 import time
@@ -399,6 +400,19 @@ class MQTTQUICAdvancedClient:
         except Exception as e:
             print(f"[WARNING] Failed to save session ticket: {e}")
 
+    def _ca_file(self) -> str:
+        """The CA file that checks the broker. Stops the program if missing."""
+        ca_file = self.config.ca_cert_file or os.getenv("CA_CERT_PATH") or os.getenv("MQTT_CA_CERT") or str(
+            Path(__file__).resolve().parent / "ca-chain.pem"
+        )
+        if not Path(ca_file).is_file():
+            sys.exit(
+                f"[ERROR] CA file not found: {ca_file}\n"
+                "Copy ca-chain.pem from a credentials bundle downloaded from the "
+                "platform next to this program, or set CA_CERT_PATH."
+            )
+        return ca_file
+
     async def connect_quic(self) -> bool:
         """Connect using QUIC protocol"""
         if not AIOQUIC_AVAILABLE:
@@ -410,14 +424,12 @@ class MQTTQUICAdvancedClient:
         configuration = QuicConfiguration(
             alpn_protocols=["mqtt"],
             is_client=True,
-            verify_mode=ssl.CERT_NONE,
+            verify_mode=ssl.CERT_REQUIRED,
         )
 
-        # Load CA certificate if provided
-        if self.config.ca_cert_file and Path(self.config.ca_cert_file).exists():
-            configuration.load_verify_locations(self.config.ca_cert_file)
-            configuration.verify_mode = ssl.CERT_REQUIRED
-            print(f"[INFO] 🔐 Using CA certificate: {self.config.ca_cert_file}")
+        ca_file = self._ca_file()
+        configuration.load_verify_locations(ca_file)
+        print(f"[INFO] 🔐 Using CA certificate: {ca_file}")
 
         # Try to use session ticket for 0-RTT
         if self.session_ticket:
@@ -466,12 +478,7 @@ class MQTTQUICAdvancedClient:
 
         # TLS context
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-        context.check_hostname = False
-        context.verify_mode = ssl.CERT_NONE
-
-        if self.config.ca_cert_file and Path(self.config.ca_cert_file).exists():
-            context.load_verify_locations(self.config.ca_cert_file)
-            context.verify_mode = ssl.CERT_REQUIRED
+        context.load_verify_locations(self._ca_file())
 
         self.tcp_client.tls_set_context(context)
 

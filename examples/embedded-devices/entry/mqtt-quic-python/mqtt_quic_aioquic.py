@@ -23,6 +23,7 @@ import sys
 import json
 import struct
 import asyncio
+import os
 import ssl
 import random
 from datetime import datetime
@@ -173,8 +174,20 @@ async def run_mqtt_quic_client(device_id: str, password: str):
     configuration = QuicConfiguration(
         alpn_protocols=["mqtt"],  # EMQX MQTT over QUIC uses "mqtt" as ALPN
         is_client=True,
-        verify_mode=ssl.CERT_NONE,  # Allow self-signed certs
+        verify_mode=ssl.CERT_REQUIRED,
     )
+
+    # The broker certificate is checked against the TESAIoT CA file
+    ca_file = os.getenv("CA_CERT_PATH") or os.getenv("MQTT_CA_CERT") or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "ca-chain.pem"
+    )
+    if not os.path.isfile(ca_file):
+        sys.exit(
+            f"ERROR: CA file not found: {ca_file}\n"
+            "Copy ca-chain.pem from a credentials bundle downloaded from the "
+            "platform next to this program, or set CA_CERT_PATH."
+        )
+    configuration.load_verify_locations(ca_file)
 
     print(f"[INFO] 🔌 Connecting to {MQTT_BROKER_HOST}:{MQTT_BROKER_PORT} via QUIC...")
     print(f"[INFO]    Device ID: {device_id}")

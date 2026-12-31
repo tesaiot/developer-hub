@@ -1,5 +1,7 @@
 # JavaScript/Node.js Analytics API Client
 
+> **Analytics with an API key: not available at this time.**
+
 A modern JavaScript/TypeScript client for the TESAIoT BDH AI Analytics API.
 
 ## Features

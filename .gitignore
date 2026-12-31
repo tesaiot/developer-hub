@@ -324,3 +324,6 @@ site/
 !**/device-servertls/download/.gitkeep
 !**/device-servertls/download/*.example.*
 
+
+# Files Node-RED writes for one machine
+**/nodered-integration/.config.*.json

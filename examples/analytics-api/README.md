@@ -1,5 +1,7 @@
 # BDH AI Analytics API Examples
 
+> **Analytics with an API key: not available at this time.**
+
 This directory contains example code for integrating with the TESAIoT BDH AI Analytics API.
 
 ## Overview
