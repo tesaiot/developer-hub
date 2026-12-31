@@ -73,13 +73,13 @@ Before you begin, ensure you have:
 
 ```bash
 # Login to get JWT token
-JWT_TOKEN=$(curl -sk -X POST https://admin.tesaiot.dev/api/v1/auth/login \
+JWT_TOKEN=$(curl -s -X POST https://admin.tesaiot.dev/api/v1/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email": "your@email.com", "password": "your-password"}' \
   | jq -r '.token')
 
 # Generate MQTT API Token
-curl -sk -X POST "https://admin.tesaiot.dev/api/v1/organizations/YOUR_ORG_ID/mqtt-tokens" \
+curl -s -X POST "https://admin.tesaiot.dev/api/v1/organizations/YOUR_ORG_ID/mqtt-tokens" \
   -H "Authorization: Bearer $JWT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
