@@ -179,7 +179,7 @@ Client Certificate: Not required (Server-TLS mode)
 
 - **Documentation:** https://docs.tesaiot.com/mqtt-quic
 - **Example Issues:** https://github.com/tesaiot/developer-hub/issues
-- **Contact:** support@tesaiot.com
+- **Contact:** contact@tesa.or.th
 
 ---
 

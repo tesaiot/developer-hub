@@ -821,7 +821,7 @@ trustm_provider: Unsupported input padding algorithm. Only SHA256 is supported
 ### Support
 
 - GitHub Issues: https://github.com/wiroon/rpi-linux-optiga-trust-m/issues
-- TESAIoT Support: support@tesaiot.com
+- TESAIoT Support: contact@tesa.or.th
 
 ---
 

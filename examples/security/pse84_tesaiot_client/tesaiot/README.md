@@ -231,7 +231,7 @@ void app_init(void) {
 
 For licensing and technical support:
 
-- Email: support@tesaiot.com
+- Email: contact@tesa.or.th
 - Website: https://www.tesaiot.com
 
 ---

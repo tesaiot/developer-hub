@@ -35,7 +35,7 @@
  *
  * License:
  * This library is hardware-bound to specific OPTIGA Trust M devices.
- * Contact TESAIoT for licensing: support@tesaiot.com
+ * Contact TESAIoT for licensing: contact@tesa.or.th
  *
  * ============================================================================
  * VERSION HISTORY:

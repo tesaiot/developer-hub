@@ -406,7 +406,7 @@ const client = mqtt.connect(url, {
 
 - **Documentation**: [docs.tesaiot.com](https://docs.tesaiot.com)
 - **Issues**: [GitHub Issues](https://github.com/tesaiot/platform/issues)
-- **Email**: support@tesaiot.com
+- **Email**: contact@tesa.or.th
 
 ---
 

@@ -234,7 +234,7 @@ pip install paho-mqtt python-dotenv
 
 - **Documentation**: https://docs.tesaiot.com/mqtt-quic
 - **Issues**: https://github.com/tesaiot/platform/issues
-- **Email**: support@tesaiot.com
+- **Email**: contact@tesa.or.th
 
 ---
 

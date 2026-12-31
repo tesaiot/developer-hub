@@ -214,7 +214,7 @@ make test
 
 - **Questions**: Open an [Issue](https://github.com/tesaiot/developer-hub/issues)
 - **Bugs**: Open an [Issue](https://github.com/tesaiot/developer-hub/issues)
-- **Security**: Email security@tesaiot.com (do not open public issue)
+- **Security**: Email contact@tesa.or.th (do not open public issue)
 
 ## License
 
