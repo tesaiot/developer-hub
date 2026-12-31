@@ -176,7 +176,7 @@ device/sensor-001/telemetry/+  # All telemetry types from sensor-001
 
 1. **Explore Examples**: Browse the [examples directory](../examples/)
 2. **Read the API Docs**: Check the [API Reference](../api/)
-3. **Join the Community**: [GitHub Discussions](https://github.com/tesaiot/developer-hub/discussions)
+3. **Ask questions**: [GitHub Issues](https://github.com/tesaiot/developer-hub/issues)
 
 ## Getting Help
 

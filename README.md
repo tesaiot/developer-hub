@@ -134,7 +134,6 @@ All examples connect to TESAIoT Platform's 14 core services. Here's a simplified
 | Your Use Case            | Recommended Example  | Why                                  |
 | ------------------------ | -------------------- | ------------------------------------ |
 | **Just starting out**    | #1 python-cli        | Simple REST API, no MQTT setup       |
-| **Basic MQTT telemetry** | #4 python-mqtt       | Standard MQTT with paho-mqtt         |
 | **Best performance**     | #5 mqtt-quic-python  | QUIC is faster than TCP              |
 | **Maximum security**     | #6 device-mtls       | mTLS for zero-trust                  |
 | **Production MQTT**      | #26-27 advanced      | Auto-reconnect, fallback, monitoring |

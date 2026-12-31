@@ -276,4 +276,4 @@ Tokens can be scoped to:
 
 ### Community
 
-Check [GitHub Discussions](https://github.com/tesaiot/developer-hub/discussions) for community SDKs.
+Check [GitHub Issues](https://github.com/tesaiot/developer-hub/issues) for community SDKs.

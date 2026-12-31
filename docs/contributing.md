@@ -201,7 +201,6 @@ bundle exec jekyll serve
 
 ## Questions?
 
-- **GitHub Discussions**: [Ask questions](https://github.com/tesaiot/developer-hub/discussions)
 - **Issues**: [Report problems](https://github.com/tesaiot/developer-hub/issues)
 
 Thank you for contributing to TESAIoT Developer Hub! 🚀

@@ -374,7 +374,6 @@ Each example includes:
 ## Community
 
 - **Issues**: [Report bugs or request features](https://github.com/tesaiot/developer-hub/issues)
-- **Discussions**: [Ask questions and share ideas](https://github.com/tesaiot/developer-hub/discussions)
 - **Contributing**: [Contribution guidelines](https://github.com/tesaiot/developer-hub/blob/main/CONTRIBUTING.md)
 
 ## License
