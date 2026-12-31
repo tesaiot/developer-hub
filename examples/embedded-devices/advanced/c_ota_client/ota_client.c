@@ -259,12 +259,10 @@ ota_error_t ota_check_for_update(ota_client_t *ctx)
     curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, HTTP_CONNECT_TIMEOUT_SEC);
 
     if (ctx->use_tls) {
+        /* The server certificate is always checked: against --ca when given,
+         * otherwise against the system certificate store. */
         if (ctx->ca_cert_path[0] != '\0') {
             curl_easy_setopt(curl, CURLOPT_CAINFO, ctx->ca_cert_path);
-        } else {
-            /* For testing - disable cert verification */
-            curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
-            curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
         }
 
         if (ctx->use_mtls && ctx->client_cert_path[0] != '\0') {
