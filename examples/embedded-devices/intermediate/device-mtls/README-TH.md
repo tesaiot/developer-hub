@@ -1,5 +1,9 @@
 # TESA IoT Device → Platform (mTLS) — HTTPS หรือ MQTTS ผ่าน Mongoose
 
+> **คอมไพล์โปรแกรมใหม่ก่อนใช้** (`make clean && make`) ไฟล์ `device_client` ที่สร้างไว้แล้วในโฟลเดอร์นี้เป็นรุ่นเก่า
+>
+> โปรแกรมตรวจใบรับรองของเซิร์ฟเวอร์เสมอ โหมด MQTTS ต้องมี `ca-chain.pem` จากชุด credentials ใน `CERTS_DIR` ส่วน HTTPS ใช้คลังใบรับรองของเครื่อง (หรือ `HTTPS_CA_FILE`) ถ้าไม่มีไฟล์ โปรแกรมจะหยุด
+
 > **ภาษาไทย** - สำหรับเวอร์ชันภาษาอังกฤษ ดูที่ [README.md](README.md)
 
 ตัวอย่างภาษา C แบบ unified สำหรับผู้เริ่มต้น สามารถส่ง telemetry ได้ทั้ง:

@@ -12,6 +12,8 @@ COMMON_DIR := $(CURDIR)/../common-c
 include $(COMMON_DIR)/mg_fetch.mk
 
 TARGET ?= device_client
+# Plain `make` builds the program (not only the included `deps` target)
+.DEFAULT_GOAL := all
 SRC := \
   main.c \
   data_schema.c \

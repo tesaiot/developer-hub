@@ -1,5 +1,9 @@
 # TESA IoT Device → Platform (Server-TLS) — HTTPS or MQTTS via Mongoose
 
+> **Rebuild the program before you use it** (`make clean && make`); the ready-built `device_client` in this folder is old.
+>
+> The server certificate is always checked. MQTTS needs `ca-chain.pem` from your credentials bundle in `CERTS_DIR`; HTTPS uses the certificate store of your computer (or `HTTPS_CA_FILE`). Without the file the program stops.
+
 Unified, beginner-friendly C example that can send telemetry over either:
 - **HTTPS Server-TLS** (API key + CA)
 - **MQTTS Server-TLS** (username/password + CA)

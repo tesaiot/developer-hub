@@ -55,6 +55,20 @@ static char *read_file_alloc(const char *path, size_t *out_len) {
   fclose(f); buf[n] = '\0'; if (out_len != NULL) *out_len = (size_t)n; return buf;
 }
 
+/*
+ * The CA certificates as text, or NULL with a message. Mongoose checks the
+ * server only when it is given a non-empty CA, so a missing, empty or
+ * unreadable file must stop the request here, before any connection.
+ */
+static char *load_ca(const iot_tls_conf_t *tls, size_t *len) {
+  const char *path = (tls->ca_chain != NULL) ? tls->ca_chain : "";
+  char *pem = read_file_alloc(path, len);
+  if (pem != NULL && strstr(pem, "-----BEGIN CERTIFICATE-----") != NULL) return pem;
+  free(pem);
+  (void) fprintf(stderr, "ERROR: no CA certificate in '%s' (missing, empty or unreadable)\n", path);
+  return NULL;
+}
+
 /* ========================= HTTPS ========================= */
 
 struct http_ctx_s {
@@ -63,6 +77,8 @@ struct http_ctx_s {
   int done;
   int result;
   int status_code;
+  const char * ca;
+  size_t ca_len;
 };
 
 static void http_ev_handler(struct mg_connection * c, int ev, void * ev_data)
@@ -82,17 +98,16 @@ static void http_ev_handler(struct mg_connection * c, int ev, void * ev_data)
       struct mg_tls_opts topts;
       (void) memset(&topts, 0, sizeof(topts));
       /* Read certificate/key files into memory buffers (Mongoose expects PEM/DER contents) */
-      char *ca_mem = NULL, *cert_mem = NULL, *key_mem = NULL; size_t ca_len = 0, cert_len = 0, key_len = 0;
-      if (!is_null_or_empty(ctx->tls->ca_chain))   { ca_mem   = read_file_alloc(ctx->tls->ca_chain,   &ca_len); }
+      char *cert_mem = NULL, *key_mem = NULL; size_t cert_len = 0, key_len = 0;
       if (!is_null_or_empty(ctx->tls->client_cert)) { cert_mem = read_file_alloc(ctx->tls->client_cert, &cert_len); }
       if (!is_null_or_empty(ctx->tls->client_key))  { key_mem  = read_file_alloc(ctx->tls->client_key,  &key_len); }
-      if (ca_mem   != NULL) { topts.ca   = mg_str_n(ca_mem,   ca_len); }
+      if (ctx->ca != NULL)  { topts.ca   = mg_str_n(ctx->ca, ctx->ca_len); }
       if (cert_mem != NULL) { topts.cert = mg_str_n(cert_mem, cert_len); }
       if (key_mem  != NULL) { topts.key  = mg_str_n(key_mem,  key_len); }
       topts.name = (!is_null_or_empty(ctx->tls->sni_name)) ? mg_str(ctx->tls->sni_name) : h;
       topts.skip_verification = (ctx->tls->verify_peer == 0U) ? 1 : 0;
       mg_tls_init(c, &topts);
-      free(ca_mem); free(cert_mem); free(key_mem);
+      free(cert_mem); free(key_mem);
     }
 
     /* Build and send HTTP POST */
@@ -129,16 +144,24 @@ static void http_ev_handler(struct mg_connection * c, int ev, void * ev_data)
 
 int iot_https_post(const iot_http_req_t * req, const iot_tls_conf_t * tls)
 {
-  if ((req == NULL) || (req->url == NULL) || (req->body == NULL)) { return IOT_ERR_ARG; }
+  if ((req == NULL) || (tls == NULL) || (req->url == NULL) || (req->body == NULL)) { return IOT_ERR_ARG; }
 
   struct mg_mgr mgr;
   struct http_ctx_s ctx;
   (void) memset(&ctx, 0, sizeof(ctx));
   ctx.req = req; ctx.tls = tls; ctx.done = 0; ctx.result = IOT_ERR_TIMEOUT; ctx.status_code = 0;
 
+  char *ca = NULL;
+  if (tls->verify_peer != 0U || !is_null_or_empty(tls->ca_chain)) {
+    ca = load_ca(tls, &ctx.ca_len);
+    if (ca == NULL) { return IOT_ERR_TLS; }
+    ctx.ca = ca;
+  }
+
   mg_mgr_init(&mgr);
   if (mg_http_connect(&mgr, req->url, http_ev_handler, &ctx) == NULL) {
     mg_mgr_free(&mgr);
+    free(ca);
     return IOT_ERR_CONNECT;
   }
 
@@ -148,6 +171,7 @@ int iot_https_post(const iot_http_req_t * req, const iot_tls_conf_t * tls)
     mg_mgr_poll(&mgr, 100);
   }
   mg_mgr_free(&mgr);
+  free(ca);
   return ctx.done ? ctx.result : IOT_ERR_TIMEOUT;
 }
 
@@ -160,6 +184,8 @@ struct mqtt_ctx_s {
   int done;
   int result;
   int connack;
+  const char * ca;
+  size_t ca_len;
 };
 
 static void mqtt_ev_handler(struct mg_connection * c, int ev, void * ev_data)
@@ -169,17 +195,16 @@ static void mqtt_ev_handler(struct mg_connection * c, int ev, void * ev_data)
   if (ev == MG_EV_CONNECT) {
     if (ctx->tls != NULL) {
       struct mg_tls_opts topts; (void) memset(&topts, 0, sizeof(topts));
-      char *ca_mem = NULL, *cert_mem = NULL, *key_mem = NULL; size_t ca_len = 0, cert_len = 0, key_len = 0;
-      if (!is_null_or_empty(ctx->tls->ca_chain))   { ca_mem   = read_file_alloc(ctx->tls->ca_chain,   &ca_len); }
+      char *cert_mem = NULL, *key_mem = NULL; size_t cert_len = 0, key_len = 0;
       if (!is_null_or_empty(ctx->tls->client_cert)){ cert_mem = read_file_alloc(ctx->tls->client_cert, &cert_len); }
       if (!is_null_or_empty(ctx->tls->client_key)) { key_mem  = read_file_alloc(ctx->tls->client_key,  &key_len); }
-      if (ca_mem   != NULL) { topts.ca   = mg_str_n(ca_mem,   ca_len); }
+      if (ctx->ca != NULL)  { topts.ca   = mg_str_n(ctx->ca, ctx->ca_len); }
       if (cert_mem != NULL) { topts.cert = mg_str_n(cert_mem, cert_len); }
       if (key_mem  != NULL) { topts.key  = mg_str_n(key_mem,  key_len); }
       if (!is_null_or_empty(ctx->tls->sni_name))   { topts.name = mg_str(ctx->tls->sni_name); }
       topts.skip_verification = (ctx->tls->verify_peer == 0U) ? 1 : 0;
       mg_tls_init(c, &topts);
-      free(ca_mem); free(cert_mem); free(key_mem);
+      free(cert_mem); free(key_mem);
     }
   } else if (ev == MG_EV_MQTT_OPEN) {
     int * status = (int *) ev_data;
@@ -217,7 +242,7 @@ static void mqtt_ev_handler(struct mg_connection * c, int ev, void * ev_data)
 
 int iot_mqtts_publish(const iot_mqtt_req_t * req, const iot_tls_conf_t * tls)
 {
-  if ((req == NULL) || is_null_or_empty(req->host) || is_null_or_empty(req->topic) || (req->payload == NULL)) {
+  if ((req == NULL) || (tls == NULL) || is_null_or_empty(req->host) || is_null_or_empty(req->topic) || (req->payload == NULL)) {
     return IOT_ERR_ARG;
   }
 
@@ -230,6 +255,13 @@ int iot_mqtts_publish(const iot_mqtt_req_t * req, const iot_tls_conf_t * tls)
   struct mqtt_ctx_s ctx; (void) memset(&ctx, 0, sizeof(ctx));
   ctx.req = req; ctx.tls = tls; ctx.done = 0; ctx.result = IOT_ERR_TIMEOUT; ctx.connack = -1; ctx.pub_id = 0;
 
+  char *ca = NULL;
+  if (tls->verify_peer != 0U || !is_null_or_empty(tls->ca_chain)) {
+    ca = load_ca(tls, &ctx.ca_len);
+    if (ca == NULL) { mg_mgr_free(&mgr); return IOT_ERR_TLS; }
+    ctx.ca = ca;
+  }
+
   struct mg_mqtt_opts mo; (void) memset(&mo, 0, sizeof(mo));
   /* Login parameters go via mg_mqtt_connect opts; publish content is set in handler to reuse qos/retain */
   mo.client_id = mg_str(req->client_id != NULL ? req->client_id : "");
@@ -241,6 +273,7 @@ int iot_mqtts_publish(const iot_mqtt_req_t * req, const iot_tls_conf_t * tls)
 
   if (mg_mqtt_connect(&mgr, url, &mo, mqtt_ev_handler, &ctx) == NULL) {
     mg_mgr_free(&mgr);
+    free(ca);
     return IOT_ERR_CONNECT;
   }
 
@@ -250,5 +283,6 @@ int iot_mqtts_publish(const iot_mqtt_req_t * req, const iot_tls_conf_t * tls)
     mg_mgr_poll(&mgr, 100);
   }
   mg_mgr_free(&mgr);
+  free(ca);
   return ctx.done ? ctx.result : IOT_ERR_TIMEOUT;
 }

@@ -272,6 +272,47 @@ static void apply_cli_overrides(int argc, char **argv,
 }
 
 /*
+ * The server certificate is always checked.
+ *   MQTTS: against ca-chain.pem from the credentials bundle (in CERTS_DIR).
+ *   HTTPS: against HTTPS_CA_FILE, else the certificate store of this computer.
+ * Returns 0 and fills `out`, or prints what is missing and returns -1.
+ */
+static int find_ca_file(const char * certs_dir, int mqtts, char * out, size_t out_sz)
+{
+  static const char * const stores[] = {
+    "/etc/ssl/certs/ca-certificates.crt", /* Debian, Ubuntu, Raspberry Pi OS */
+    "/etc/pki/tls/certs/ca-bundle.crt",   /* Fedora, RHEL */
+    "/etc/ssl/cert.pem"                   /* macOS, BSD */
+  };
+  const char * env = getenv("HTTPS_CA_FILE");
+  size_t n = strlen(certs_dir);
+  size_t i;
+
+  if (mqtts != 0) {
+    (void)snprintf(out, out_sz, "%s%sca-chain.pem", certs_dir,
+                   (n > 0U && certs_dir[n - 1U] == '/') ? "" : "/");
+    if (file_exists(out)) return 0;
+    (void)fprintf(stderr, "ERROR: CA file not found: %s\n"
+                  "Copy ca-chain.pem from your credentials bundle into CERTS_DIR.\n", out);
+    return -1;
+  }
+  if (env != NULL && env[0] != '\0') {
+    (void)snprintf(out, out_sz, "%s", env);
+    if (file_exists(out)) return 0;
+    (void)fprintf(stderr, "ERROR: HTTPS_CA_FILE not found: %s\n", out);
+    return -1;
+  }
+  for (i = 0U; i < sizeof(stores) / sizeof(stores[0]); ++i) {
+    if (file_exists(stores[i])) {
+      (void)snprintf(out, out_sz, "%s", stores[i]);
+      return 0;
+    }
+  }
+  (void)fprintf(stderr, "ERROR: no certificate store found. Set HTTPS_CA_FILE.\n");
+  return -1;
+}
+
+/*
  * main — glue everything together: load credentials, build telemetry JSON,
  * and send it either over HTTPS or MQTTS depending on COMM_MODE/CLI flags.
  */
@@ -333,8 +374,7 @@ int main(int argc, char **argv)
   }
 
   /* Resolve credential files */
-  char ca[512], crt[512], key[512];
-  join_path(ca,  sizeof(ca),  certs_dir, FILE_CA_CHAIN);
+  char crt[512], key[512];
   join_path(crt, sizeof(crt), certs_dir, FILE_CLIENT_CERT);
   join_path(key, sizeof(key), certs_dir, FILE_CLIENT_KEY);
   if (!(file_exists(crt) && file_exists(key))) {
@@ -382,8 +422,12 @@ int main(int argc, char **argv)
     }
   }
 
-  /* Mongoose TLS base conf (we may tweak CA per mode below) */
+  char ca_file[512];
+  if (find_ca_file(certs_dir, is_mode_mqtts(), ca_file, sizeof(ca_file)) != 0) return 1;
+
+  /* Mongoose TLS base conf */
   iot_tls_conf_t tls; (void)memset(&tls, 0, sizeof(tls));
+  tls.ca_chain = ca_file;
   tls.client_cert = crt; tls.client_key = key;
   tls.verify_peer = 1U; tls.connect_timeout_ms = (uint32_t)(HTTP_CONNECT_TIMEOUT_SEC * 1000L); tls.total_timeout_ms = (uint32_t)(HTTP_TOTAL_TIMEOUT_SEC * 1000L);
 
@@ -411,8 +455,7 @@ int main(int argc, char **argv)
 
     if (is_mode_mqtts() != 0) {
       /* Send via MQTTS (mTLS) */
-      /* Use system trust for mqtt.tesaiot.dev (public CA). Do not force device CA. */
-      tls.ca_chain = NULL; tls.sni_name = mqtt_host;
+      tls.sni_name = mqtt_host;
       char topic[MAX_TOPIC_SIZE]; (void)snprintf(topic, sizeof(topic), "device/%s/telemetry", device_id);
       iot_mqtt_req_t mreq; (void)memset(&mreq, 0, sizeof(mreq));
       mreq.host = mqtt_host; mreq.port = (uint16_t)mqtt_port; mreq.client_id = device_id; mreq.username = NULL; mreq.password = NULL;
@@ -422,8 +465,7 @@ int main(int argc, char **argv)
       (void)printf("OK: published (mTLS MQTTS) to %s:%d %s\n", mqtt_host, mqtt_port, topic);
     } else {
       /* Send via HTTPS (mTLS) */
-      /* Ingest uses a public CA for tesaiot.com:9444; rely on system trust */
-      tls.ca_chain = NULL; tls.sni_name = NULL; /* derive from URL */
+      tls.sni_name = NULL; /* derive from URL */
       iot_http_req_t hreq; (void)memset(&hreq, 0, sizeof(hreq));
       hreq.url = url; hreq.body = json_buf; hreq.body_len = strlen(json_buf); hreq.api_key = NULL; hreq.timeout_ms = (uint32_t)(HTTP_TOTAL_TIMEOUT_SEC * 1000L);
       const int rc = iot_https_post(&hreq, &tls);
