@@ -83,7 +83,7 @@ int main(int argc, char *argv[]) {
                          MQTT_PROTOCOL_V311);
     mosquitto_int_option(mosq, MOSQ_OPT_TRANSPORT,
                          MOSQ_T_WEBSOCKETS);
-    mosquitto_tls_set(mosq, NULL, NULL, NULL, NULL, NULL);
+    mosquitto_tls_set(mosq, ca_file, NULL, NULL, NULL, NULL);
 
     // 5. Set credentials
     mosquitto_username_pw_set(mosq, config.token, config.token);
@@ -177,7 +177,7 @@ mosquitto_int_option(mosq, MOSQ_OPT_TRANSPORT, MOSQ_T_WEBSOCKETS);
 
 // Enable TLS for WSS
 mosquitto_tls_set(mosq,
-    NULL,    // CA file (NULL for system certs)
+    ca_file, // TESAIoT ca-chain.pem
     NULL,    // CA path
     NULL,    // client cert (not needed for server TLS)
     NULL,    // client key
@@ -185,7 +185,7 @@ mosquitto_tls_set(mosq,
 );
 
 // Optional: Skip certificate verification (development only)
-mosquitto_tls_insecure_set(mosq, true);
+/* never call mosquitto_tls_insecure_set */
 ```
 
 ## Key Design Decisions

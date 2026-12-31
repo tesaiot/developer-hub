@@ -2,6 +2,12 @@
 
 This example demonstrates how to connect to the TESAIoT MQTT broker via WebSocket Secure (WSS) and subscribe to device telemetry data using C with libmosquitto.
 
+## Limit: this program does not use WebSocket yet
+
+It speaks MQTT directly over TLS, and port 8085 expects a WebSocket. It checks the broker certificate against `ca-chain.pem`, but it cannot receive data from port 8085 as written. Use the Python or Node.js client for now.
+
+Put `ca-chain.pem` (from a credentials bundle downloaded from the platform) next to the program, or set `CA_CERT_PATH`.
+
 ## Prerequisites
 
 | Item           | Version | Description                                |
@@ -179,7 +185,7 @@ void on_message(struct mosquitto *mosq, void *userdata,
 | `MQTT_API_TOKEN is required`         | Set token in `.env` or environment |
 | `mosquitto.h not found`              | Install `libmosquitto-dev`         |
 | `undefined reference to mosquitto_*` | Link with `-lmosquitto`            |
-| `SSL handshake failed`               | Update CA certificates             |
+| `SSL handshake failed`               | Use the `ca-chain.pem` of your bundle |
 | `Connection refused`                 | Check firewall and network         |
 
 ## Dependencies

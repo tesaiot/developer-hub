@@ -44,7 +44,7 @@ class TestTESAIoTMQTTClientParsing:
         from main import TESAIoTMQTTClient
 
         client = TESAIoTMQTTClient()
-        host, port, path = client._parse_broker_url("wss://mqtt.tesaiot.com/mqtt")
+        host, port, path = client._parse_broker_url("wss://mqtt.tesaiot.dev/mqtt")
 
         assert host == "mqtt.tesaiot.dev"
         assert port == 8085
