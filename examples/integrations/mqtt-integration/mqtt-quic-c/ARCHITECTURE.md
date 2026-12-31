@@ -31,7 +31,7 @@ High-performance C/C++ client for connecting to TESAIoT Platform using MQTT over
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
 │  MQTT over QUIC Endpoint                                        │
-│  ├── mqtt-quic://tesaiot.com:14567                              │
+│  ├── mqtt-quic://tesaiot.dev:14567                              │
 │  ├── TLS 1.3 Server Certificate                                 │
 │  ├── Username/Password Authentication                           │
 │  └── Topic: devices/{device_id}/telemetry                       │

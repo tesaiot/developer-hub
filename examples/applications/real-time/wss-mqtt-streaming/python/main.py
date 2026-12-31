@@ -37,7 +37,7 @@ class TESAIoTMQTTClient:
     def __init__(self):
         # Configuration from environment variables
         self.token = os.getenv("MQTT_API_TOKEN", "")
-        self.broker_url = os.getenv("MQTT_BROKER_URL", "wss://mqtt.tesaiot.com:8085/mqtt")
+        self.broker_url = os.getenv("MQTT_BROKER_URL", "wss://mqtt.tesaiot.dev:8085/mqtt")
         self.subscribe_topic = os.getenv("MQTT_SUBSCRIBE_TOPIC", "device/+/telemetry/#")
         self.client_id = os.getenv("MQTT_CLIENT_ID", f"tesaiot-python-{datetime.now().timestamp():.0f}")
 

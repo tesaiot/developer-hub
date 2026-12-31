@@ -93,7 +93,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker: mqtt.tesaiot.com:8085
+  Broker: mqtt.tesaiot.dev:8085
   Path: /mqtt
   Client ID: tesaiot-python-1738678800
   Token: tesa_mqtt_yourorg_...xxxx
@@ -130,7 +130,7 @@ python/
 | Environment Variable | Default                            | Description              |
 | -------------------- | ---------------------------------- | ------------------------ |
 | `MQTT_API_TOKEN`     | (required)                         | Your MQTT API token      |
-| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.com:8085/mqtt` | WSS broker URL           |
+| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.dev:8085/mqtt` | WSS broker URL           |
 | `MQTT_TOPIC`         | `device/+/telemetry/#`             | Topic to subscribe       |
 | `MQTT_CLIENT_ID`     | Auto-generated                     | Unique client identifier |
 

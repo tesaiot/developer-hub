@@ -26,7 +26,7 @@ Bash CLI tool for publishing telemetry to TESAIoT Platform over MQTTS using Mutu
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  MQTT Broker: mqtt.tesaiot.com:8883                             │
+│  MQTT Broker: mqtt.tesaiot.dev:8883                             │
 │  ├── TLS Server Certificate (verified by ca-chain.pem)          │
 │  ├── Client Certificate Validation (client_cert.pem)            │
 │  └── Topic: device/{device_id}/telemetry                        │
@@ -99,7 +99,7 @@ certs_credentials/
 ├── ca-chain.pem          # CA certificate chain
 └── endpoints.json        # Platform endpoints
     {
-      "mqtt_host": "mqtt.tesaiot.com",
+      "mqtt_host": "mqtt.tesaiot.dev",
       "mqtt_mtls_port": 8883
     }
 ```
@@ -140,7 +140,7 @@ certs_credentials/
                                                ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                    Parse endpoints.json                         │
-│  ├── mqtt_host: mqtt.tesaiot.com                                │
+│  ├── mqtt_host: mqtt.tesaiot.dev                                │
 │  └── mqtt_mtls_port: 8883                                       │
 └─────────────────────────────────────────────────────────────────┘
                                                │
@@ -158,7 +158,7 @@ certs_credentials/
 │    --cafile ca-chain.pem \          # Server cert verification  │
 │    --cert client_cert.pem \         # Client certificate        │
 │    --key client_key.pem \           # Client private key        │
-│    --host mqtt.tesaiot.com \        # Broker hostname           │
+│    --host mqtt.tesaiot.dev \        # Broker hostname           │
 │    --port 8883 \                    # mTLS port                 │
 │    --id <device_id> \               # MQTT client ID            │
 │    --tls-version tlsv1.2 \          # TLS version               │

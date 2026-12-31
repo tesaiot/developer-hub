@@ -7,7 +7,7 @@ Usage:
     from analytics_client import AnalyticsClient
 
     client = AnalyticsClient(
-        base_url="https://admin.tesaiot.com/api/v1/bdh-ai",
+        base_url="https://admin.tesaiot.dev/api/v1/bdh-ai",
         api_token="your_jwt_token"
     )
 
@@ -106,7 +106,7 @@ class AnalyticsClient:
 
     Example:
         client = AnalyticsClient(
-            base_url="https://admin.tesaiot.com/api/v1/bdh-ai",
+            base_url="https://admin.tesaiot.dev/api/v1/bdh-ai",
             api_token="your_token"
         )
 
@@ -129,7 +129,7 @@ class AnalyticsClient:
         """
         self.base_url = base_url or os.getenv(
             "TESAIOT_API_URL",
-            "https://admin.tesaiot.com/api/v1/bdh-ai"
+            "https://admin.tesaiot.dev/api/v1/bdh-ai"
         )
         self.api_token = api_token or os.getenv("TESAIOT_API_TOKEN")
         self.timeout = timeout

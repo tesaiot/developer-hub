@@ -53,8 +53,8 @@ cp -r /path/to/downloaded/bundle/* ../../shared/devices_credentials/<device-name
 - Download Server‑TLS bundles in Admin UI → Credentials (include_password / include_api_key if needed)
 - `make prepare` to sync into `./certs_credentials`
 - Run for 2 minutes (every 10s):
-  - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
-  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8884 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.dev CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8884 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
 
 สรุปเริ่มต้นเร็ว (TH)
 - ดาวน์โหลด Server‑TLS bundles จาก Admin UI (เลือก include_password/include_api_key เมื่อจำเป็น)
@@ -138,7 +138,7 @@ Run — HTTPS (Server‑TLS)
 
 ```bash
 COMM_MODE=HTTPS \
-API_BASE_URL=https://tesaiot.com \
+API_BASE_URL=https://tesaiot.dev \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```
@@ -147,7 +147,7 @@ Run — MQTTS (Server‑TLS)
 
 ```bash
 COMM_MODE=MQTTS \
-MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8884 \
+MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8884 \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```

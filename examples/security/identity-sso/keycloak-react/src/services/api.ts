@@ -8,7 +8,7 @@ import Keycloak from "keycloak-js";
  */
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://admin.tesaiot.com/api/v1";
+  import.meta.env.VITE_API_BASE_URL || "https://admin.tesaiot.dev/api/v1";
 
 export interface ApiError {
   status: number;

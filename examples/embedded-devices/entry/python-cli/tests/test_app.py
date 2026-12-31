@@ -15,8 +15,8 @@ class TestDeriveRealtimeWsUrl:
     def test_https_to_wss(self):
         """HTTPS base URL should become WSS."""
         from app import _derive_realtime_ws_url
-        result = _derive_realtime_ws_url("https://admin.tesaiot.com/api/v1")
-        assert result == "wss://admin.tesaiot.com/ws/telemetry"
+        result = _derive_realtime_ws_url("https://admin.tesaiot.dev/api/v1")
+        assert result == "wss://admin.tesaiot.dev/ws/telemetry"
 
     def test_http_to_ws(self):
         """HTTP base URL should become WS."""
@@ -135,38 +135,38 @@ class TestTESAIoTClient:
     def test_build_url_with_leading_slash(self, mock_yaml, mock_open, mock_exists):
         """Path with leading slash should work."""
         mock_yaml.return_value = {
-            "api_gateway": {"base_url": "https://admin.tesaiot.com/api/v1"}
+            "api_gateway": {"base_url": "https://admin.tesaiot.dev/api/v1"}
         }
         from app import Settings, TESAIoTClient
         settings = Settings(
-            base_url="https://admin.tesaiot.com/api/v1",
+            base_url="https://admin.tesaiot.dev/api/v1",
             timeout=15,
             verify_tls=True,
             api_key="test-key",
             default_schema="test",
-            realtime_ws_url="wss://admin.tesaiot.com/ws/telemetry",
+            realtime_ws_url="wss://admin.tesaiot.dev/ws/telemetry",
             realtime_subscribe_timeout=5
         )
         client = TESAIoTClient(settings)
         url = client._build_url("/devices")
-        assert url == "https://admin.tesaiot.com/api/v1/devices"
+        assert url == "https://admin.tesaiot.dev/api/v1/devices"
 
     @patch.dict(os.environ, {"TESAIOT_API_KEY": "test-key"})
     def test_build_url_without_leading_slash(self):
         """Path without leading slash should add one."""
         from app import Settings, TESAIoTClient
         settings = Settings(
-            base_url="https://admin.tesaiot.com/api/v1",
+            base_url="https://admin.tesaiot.dev/api/v1",
             timeout=15,
             verify_tls=True,
             api_key="test-key",
             default_schema="test",
-            realtime_ws_url="wss://admin.tesaiot.com/ws/telemetry",
+            realtime_ws_url="wss://admin.tesaiot.dev/ws/telemetry",
             realtime_subscribe_timeout=5
         )
         client = TESAIoTClient(settings)
         url = client._build_url("devices")
-        assert url == "https://admin.tesaiot.com/api/v1/devices"
+        assert url == "https://admin.tesaiot.dev/api/v1/devices"
 
 
 class TestSettings:

@@ -26,7 +26,7 @@ const config = {
   token: process.env.MQTT_API_TOKEN || '',
 
   // WSS Broker URL
-  brokerUrl: process.env.MQTT_BROKER_URL || 'wss://mqtt.tesaiot.com:8085/mqtt',
+  brokerUrl: process.env.MQTT_BROKER_URL || 'wss://mqtt.tesaiot.dev:8085/mqtt',
 
   // Topics to subscribe (default: all devices in organization)
   // Use specific device ID for single device: device/<device_id>/telemetry/#

@@ -83,7 +83,7 @@ DEVICE_ID=${DEVICE_ID:-$(<"$DEVICE_FILE")}
 DEVICE_ID=$(echo "$DEVICE_ID" | tr -d '\r')
 [[ -n "$DEVICE_ID" ]] || die "Device ID is empty"
 
-DEFAULT_HOST=mqtt.tesaiot.com
+DEFAULT_HOST=mqtt.tesaiot.dev
 DEFAULT_PORT=8883
 if [[ -z "${MQTT_HOST:-}" || -z "${MQTT_PORT:-}" ]]; then
   ENDPOINTS_JSON="$CERTS_DIR/endpoints.json"

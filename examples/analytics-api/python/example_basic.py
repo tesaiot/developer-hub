@@ -25,7 +25,7 @@ async def async_example():
 
     # Initialize client (uses env vars or explicit values)
     async with AnalyticsClient(
-        base_url=os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.com/api/v1/bdh-ai"),
+        base_url=os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.dev/api/v1/bdh-ai"),
         api_token=os.getenv("TESAIOT_API_TOKEN")
     ) as client:
 
@@ -89,7 +89,7 @@ def sync_example():
 
     # Initialize sync client
     client = AnalyticsClientSync(
-        base_url=os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.com/api/v1/bdh-ai"),
+        base_url=os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.dev/api/v1/bdh-ai"),
         api_token=os.getenv("TESAIOT_API_TOKEN")
     )
 

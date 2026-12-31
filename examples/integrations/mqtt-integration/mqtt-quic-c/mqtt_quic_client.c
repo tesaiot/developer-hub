@@ -34,7 +34,7 @@
 #include "nng/supplemental/util/platform.h"
 
 // Connection configuration
-#define MQTT_BROKER_HOST    "tesaiot.com"
+#define MQTT_BROKER_HOST    "tesaiot.dev"
 #define MQTT_BROKER_PORT    14567
 #define MQTT_QOS            1
 #define MQTT_KEEPALIVE      60

@@ -1,6 +1,6 @@
 {
   "protocol": "mqtts",
-  "host": "mqtt.tesaiot.com",
+  "host": "mqtt.tesaiot.dev",
   "port": 14567,
   "transport": "quic",
   "tls": {
@@ -15,7 +15,7 @@
     "username": "YOUR_DEVICE_ID",
     "password": "YOUR_DEVICE_PASSWORD"
   },
-  "endpoint": "mqtts://mqtt.tesaiot.com:14567",
+  "endpoint": "mqtts://mqtt.tesaiot.dev:14567",
   "connection": {
     "keepalive": 60,
     "clean_session": true,

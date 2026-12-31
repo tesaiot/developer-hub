@@ -11,10 +11,10 @@ This collection provides production-ready examples for connecting to the TESAIoT
 | Property | Value                              |
 | -------- | ---------------------------------- |
 | Protocol | WSS (WebSocket Secure)             |
-| Host     | `mqtt.tesaiot.com`                 |
+| Host     | `mqtt.tesaiot.dev`                 |
 | Port     | `8085`                             |
 | Path     | `/mqtt`                            |
-| Full URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| Full URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 
 ### Authentication
 

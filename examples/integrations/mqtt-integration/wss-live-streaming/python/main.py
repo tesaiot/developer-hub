@@ -41,7 +41,7 @@ class TESAIoTMQTTClient:
         # Configuration from environment variables
         self.token = os.getenv("MQTT_API_TOKEN", "")
         self.broker_url = os.getenv(
-            "MQTT_BROKER_URL", "wss://mqtt.tesaiot.com:8085/mqtt"
+            "MQTT_BROKER_URL", "wss://mqtt.tesaiot.dev:8085/mqtt"
         )
         self.topic = os.getenv("MQTT_TOPIC", "device/+/telemetry/#")
         self.client_id = os.getenv(
@@ -103,7 +103,7 @@ class TESAIoTMQTTClient:
         Parse WSS URL into host, port, and path components.
 
         Args:
-            url: WSS URL (e.g., wss://mqtt.tesaiot.com:8085/mqtt)
+            url: WSS URL (e.g., wss://mqtt.tesaiot.dev:8085/mqtt)
 
         Returns:
             Tuple of (host, port, path)
@@ -139,7 +139,7 @@ class TESAIoTMQTTClient:
             print("")
             print("Please set MQTT_API_TOKEN in .env file or environment variable")
             print("Generate a token from TESAIoT Admin UI:")
-            print("  1. Login to https://admin.tesaiot.com")
+            print("  1. Login to https://admin.tesaiot.dev")
             print("  2. Go to Organization Settings > MQTT API Tokens")
             print('  3. Click "Generate New Token"')
             sys.exit(1)

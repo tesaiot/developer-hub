@@ -159,7 +159,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - MQTT_HOST=mqtt.tesaiot.com
+      - MQTT_HOST=mqtt.tesaiot.dev
       - MQTT_PORT=8883
       - API_KEY=${API_KEY}
     volumes:

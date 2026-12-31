@@ -85,7 +85,7 @@ Uses paho-mqtt library (requires QUIC support build).
 ### Endpoint
 ```
 Protocol: mqtts://
-Host: tesaiot.com
+Host: tesaiot.dev
 Port: 14567
 Transport: QUIC (UDP)
 ```

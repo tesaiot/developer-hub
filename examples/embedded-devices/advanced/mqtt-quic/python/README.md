@@ -114,7 +114,7 @@ python3 mqtt_quic_client.py 05f8968a-b400-4727-9678-b53cb0889fce MySecurePasswor
 [INFO] Using paho-mqtt (Note: QUIC support may be limited)
 [INFO] ✅ Loaded configuration from mqtt-quic-config.json
 [INFO] 🔌 Connecting via paho-mqtt...
-[INFO]    Endpoint: mqtts://tesaiot.com:14567
+[INFO]    Endpoint: mqtts://tesaiot.dev:14567
 [INFO]    Username: 05f8968a-b400-4727-9678-b53cb0889fce
 [INFO]    Transport: QUIC (UDP)
 [INFO] ✅ SSL context created with TLS 1.3
@@ -171,7 +171,7 @@ The `mqtt-quic-config.json` file contains:
 ```json
 {
   "protocol": "mqtts",
-  "host": "tesaiot.com",
+  "host": "tesaiot.dev",
   "port": 14567,
   "transport": "quic",
   "tls": {

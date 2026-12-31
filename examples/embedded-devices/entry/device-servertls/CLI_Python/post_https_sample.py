@@ -60,7 +60,7 @@ def resolve_base_url(certs_dir: Path, explicit: str | None) -> str:
             value = endpoints.get(key)
             if isinstance(value, str) and value:
                 return value.rstrip("/")
-    return "https://tesaiot.com"
+    return "https://tesaiot.dev"
 
 
 def generate_payload(device_id: str) -> dict:
@@ -137,7 +137,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--base-url",
-        help="Override ingest base URL (default: derive from endpoints.json or https://tesaiot.com)",
+        help="Override ingest base URL (default: derive from endpoints.json or https://tesaiot.dev)",
     )
     parser.add_argument(
         "--endpoint",

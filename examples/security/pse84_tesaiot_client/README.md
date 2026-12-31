@@ -291,7 +291,7 @@ Edit `proj_cm33_ns/wifi_config.h`:
 Edit `proj_cm33_ns/mqtt_client_config.h`:
 
 ```c
-#define MQTT_BROKER_ADDRESS     "mqtt.tesaiot.com"
+#define MQTT_BROKER_ADDRESS     "mqtt.tesaiot.dev"
 #define MQTT_PORT               8883
 #define MQTT_SECURE_CONNECTION  1
 ```

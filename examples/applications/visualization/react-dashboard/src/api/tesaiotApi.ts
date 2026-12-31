@@ -11,10 +11,10 @@
 // Configuration - Replace with your own API Key from TESAIoT Platform
 const API_CONFIG = {
   // TESAIoT API Gateway URL
-  baseUrl: 'https://admin.tesaiot.com',
+  baseUrl: 'https://admin.tesaiot.dev',
 
   // API Key from TESAIoT Platform > API Keys menu
-  // Get your own API Key at: https://admin.tesaiot.com/api-keys
+  // Get your own API Key at: https://admin.tesaiot.dev/api-keys
   apiKey: 'YOUR_TESAIOT_API_KEY',
 };
 

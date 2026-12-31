@@ -21,7 +21,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "https://api.tesaiot.com/api/v1/devices",
+        "url": "https://api.tesaiot.dev/api/v1/devices",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {
@@ -65,7 +65,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "=https://api.tesaiot.com/api/v1/devices/{{ $json.device_id }}/telemetry/latest",
+        "url": "=https://api.tesaiot.dev/api/v1/devices/{{ $json.device_id }}/telemetry/latest",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {}

@@ -9,7 +9,7 @@ export default defineConfig({
     // Proxy API requests to TESAIoT Platform (for local development)
     proxy: {
       '/api': {
-        target: 'https://admin.tesaiot.com',
+        target: 'https://admin.tesaiot.dev',
         changeOrigin: true,
         secure: false,
       },

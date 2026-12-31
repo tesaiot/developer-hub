@@ -31,7 +31,7 @@ Python client for connecting to TESAIoT Platform using MQTT over QUIC protocol. 
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
 │  MQTT over QUIC Endpoint                                        │
-│  ├── mqtts://tesaiot.com:14567                                  │
+│  ├── mqtts://tesaiot.dev:14567                                  │
 │  ├── TLS 1.3 Server Certificate Verification                    │
 │  ├── Username/Password Authentication                           │
 │  └── Topic: devices/{device_id}/telemetry                       │
@@ -111,7 +111,7 @@ Python client for connecting to TESAIoT Platform using MQTT over QUIC protocol. 
 
 config = {
     "protocol": "mqtts",
-    "host": "tesaiot.com",
+    "host": "tesaiot.dev",
     "port": 14567,
     "transport": "quic",
     "tls": {

@@ -112,7 +112,7 @@ Arduino-based MQTT client for ESP32 with Server TLS authentication.
 #define WIFI_SSID "your_network"
 #define WIFI_PASSWORD "your_password"
 
-#define MQTT_HOST "mqtt.tesaiot.com"
+#define MQTT_HOST "mqtt.tesaiot.dev"
 #define MQTT_PORT 8883
 #define MQTT_DEVICE_ID "esp32-001"
 #define MQTT_API_KEY "tesa_mqtt_org_key_xxx"

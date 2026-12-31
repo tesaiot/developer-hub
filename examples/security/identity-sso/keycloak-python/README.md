@@ -88,7 +88,7 @@ keycloak-python/
 | `KEYCLOAK_REALM`         | Keycloak realm name                      | `tesa-iot-platform`                |
 | `KEYCLOAK_CLIENT_ID`     | OAuth client ID                          | `tesa-iot-web`                     |
 | `KEYCLOAK_CLIENT_SECRET` | Client secret (for confidential clients) | `your-secret`                      |
-| `TESAIOT_API_URL`        | TESAIoT API URL                          | `https://admin.tesaiot.com/api/v1` |
+| `TESAIOT_API_URL`        | TESAIoT API URL                          | `https://admin.tesaiot.dev/api/v1` |
 
 ## Usage Examples
 

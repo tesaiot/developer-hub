@@ -41,8 +41,8 @@
 ```bash
 cd tutorial/examples/device-to-platform/mTLS/CLI_Python
 
-# 🇬🇧 Send a single payload to production broker (mqtt.tesaiot.com:8883)
-# 🇹🇭 ส่งข้อความเดียวไปยัง broker จริงที่ mqtt.tesaiot.com:8883
+# 🇬🇧 Send a single payload to production broker (mqtt.tesaiot.dev:8883)
+# 🇹🇭 ส่งข้อความเดียวไปยัง broker จริงที่ mqtt.tesaiot.dev:8883
 ./publish_mqtt_sample.sh --once
 
 # 🇬🇧 Force TLS 1.3 during the handshake (TLS 1.2 remains the default)

@@ -38,7 +38,7 @@ Edit `src/api/tesaiotApi.ts` and replace the API key:
 
 ```typescript
 const API_CONFIG = {
-  baseUrl: 'https://admin.tesaiot.com',
+  baseUrl: 'https://admin.tesaiot.dev',
   apiKey: 'YOUR_API_KEY_HERE', // Get from TESAIoT Platform > API Keys
 };
 ```

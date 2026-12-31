@@ -99,7 +99,7 @@ ota_error_t ota_init(ota_client_t *ctx,
  * Configure server connection
  *
  * @param ctx       Pointer to OTA client context
- * @param host      Server hostname (e.g., "admin.tesaiot.com")
+ * @param host      Server hostname (e.g., "admin.tesaiot.dev")
  * @param port      Server port (443 for HTTPS)
  * @param use_tls   Enable TLS (1) or disable (0)
  * @return          OTA_OK on success

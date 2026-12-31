@@ -25,7 +25,7 @@ Python CLI tool for sending telemetry to TESAIoT Platform over HTTPS using Serve
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform                              │
 ├─────────────────────────────────────────────────────────────────┤
-│  Ingest Endpoint: https://tesaiot.com/api/v1/telemetry          │
+│  Ingest Endpoint: https://tesaiot.dev/api/v1/telemetry          │
 │  ├── TLS Server Certificate (verified by ca-chain.pem)         │
 │  ├── X-API-KEY validation (from api_key.txt)                    │
 │  └── Device ID extraction (from device_id.txt)                  │
@@ -74,8 +74,8 @@ certs_credentials/
 ├── ca-chain.pem        # CA certificate chain for server verification
 └── endpoints.json      # Platform endpoints configuration
     {
-      "ingest_base_url": "https://tesaiot.com",
-      "api_base_url": "https://tesaiot.com"
+      "ingest_base_url": "https://tesaiot.dev",
+      "api_base_url": "https://tesaiot.dev"
     }
 ```
 
@@ -125,7 +125,7 @@ certs_credentials/
 ┌─────────────────────────────────────────────────────────────────┐
 │                    HTTP POST Request                             │
 │  urllib.request.Request(                                        │
-│      url="https://tesaiot.com/api/v1/telemetry",               │
+│      url="https://tesaiot.dev/api/v1/telemetry",               │
 │      data=json_payload,                                         │
 │      headers={                                                  │
 │          "Content-Type": "application/json",                    │

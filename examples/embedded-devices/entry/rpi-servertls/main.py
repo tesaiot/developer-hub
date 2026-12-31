@@ -48,12 +48,12 @@ def load_config():
 
     config = {
         'device_id': os.getenv('DEVICE_ID'),
-        'mqtt_host': os.getenv('MQTT_HOST', 'mqtt.tesaiot.com'),
+        'mqtt_host': os.getenv('MQTT_HOST', 'mqtt.tesaiot.dev'),
         'mqtt_port': int(os.getenv('MQTT_PORT', '8884')),
         'mqtt_username': os.getenv('MQTT_USERNAME'),
         'mqtt_password': os.getenv('MQTT_PASSWORD'),
         'ca_cert_path': os.getenv('CA_CERT_PATH', './certs/ca.pem'),
-        'api_base_url': os.getenv('API_BASE_URL', 'https://api.tesaiot.com'),
+        'api_base_url': os.getenv('API_BASE_URL', 'https://api.tesaiot.dev'),
         'api_key': os.getenv('API_KEY'),
     }
 

@@ -31,7 +31,7 @@ Node.js client for real-time telemetry streaming from TESAIoT Platform via WebSo
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  WSS Endpoint: wss://mqtt.tesaiot.com:8085/mqtt                 │
+│  WSS Endpoint: wss://mqtt.tesaiot.dev:8085/mqtt                 │
 │  ├── Token Validation                                           │
 │  │   └── Verify tesa_mqtt_* format token                        │
 │  ├── Topic Authorization                                        │

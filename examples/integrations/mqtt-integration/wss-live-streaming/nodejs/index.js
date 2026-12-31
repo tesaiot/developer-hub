@@ -30,7 +30,7 @@ const config = {
   token: process.env.MQTT_API_TOKEN || "",
 
   // WSS Broker URL
-  brokerUrl: process.env.MQTT_BROKER_URL || "wss://mqtt.tesaiot.com:8085/mqtt",
+  brokerUrl: process.env.MQTT_BROKER_URL || "wss://mqtt.tesaiot.dev:8085/mqtt",
 
   // Topics to subscribe (default: all devices in organization)
   // Use specific device ID for single device: device/<device_id>/telemetry/#
@@ -59,7 +59,7 @@ function validateConfig() {
       "Please set MQTT_API_TOKEN in .env file or environment variable",
     );
     console.error("Generate a token from TESAIoT Admin UI:");
-    console.error("  1. Login to https://admin.tesaiot.com");
+    console.error("  1. Login to https://admin.tesaiot.dev");
     console.error("  2. Go to Organization Settings > MQTT API Tokens");
     console.error('  3. Click "Generate New Token"');
     process.exit(1);

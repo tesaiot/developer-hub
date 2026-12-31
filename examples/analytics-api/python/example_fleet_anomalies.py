@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 load_dotenv()
 
 # Configuration
-API_BASE_URL = os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.com/api/v1/bdh-ai")
+API_BASE_URL = os.getenv("TESAIOT_API_URL", "https://admin.tesaiot.dev/api/v1/bdh-ai")
 API_TOKEN = os.getenv("TESAIOT_API_TOKEN", "")
 
 

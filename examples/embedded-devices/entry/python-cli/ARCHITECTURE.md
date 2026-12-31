@@ -90,12 +90,12 @@ Command-line tool for interacting with TESAIoT Platform via REST API and WebSock
 ```yaml
 # config.yaml
 api:
-  base_url: "https://admin.tesaiot.com"
+  base_url: "https://admin.tesaiot.dev"
   timeout: 30
   verify_tls: true
 
 realtime:
-  ws_url: "wss://admin.tesaiot.com/ws/telemetry"
+  ws_url: "wss://admin.tesaiot.dev/ws/telemetry"
   subscribe_timeout: 60
 ```
 

@@ -34,7 +34,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "=https://api.tesaiot.com/api/v1/devices/{{ $json.device_id }}",
+        "url": "=https://api.tesaiot.dev/api/v1/devices/{{ $json.device_id }}",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "options": {}
@@ -54,7 +54,7 @@
     {
       "parameters": {
         "channel": "#iot-alerts",
-        "text": "=:warning: *IoT Anomaly Detected*\n\n*Device:* {{ $json.name }} ({{ $json.device_id }})\n*Type:* {{ $node['Webhook'].json.anomaly_type }}\n*Score:* {{ $node['Webhook'].json.anomaly_score }}\n*Time:* {{ $node['Webhook'].json.timestamp }}\n\n<https://admin.tesaiot.com/devices/{{ $json.device_id }}|View in TESAIoT>",
+        "text": "=:warning: *IoT Anomaly Detected*\n\n*Device:* {{ $json.name }} ({{ $json.device_id }})\n*Type:* {{ $node['Webhook'].json.anomaly_type }}\n*Score:* {{ $node['Webhook'].json.anomaly_score }}\n*Time:* {{ $node['Webhook'].json.timestamp }}\n\n<https://admin.tesaiot.dev/devices/{{ $json.device_id }}|View in TESAIoT>",
         "otherOptions": {}
       },
       "id": "slack-message",

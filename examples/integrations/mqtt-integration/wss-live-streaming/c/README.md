@@ -98,7 +98,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Host: mqtt.tesaiot.com
+  Host: mqtt.tesaiot.dev
   Port: 8085
   Client ID: tesaiot-c-1738678800
   Token: tesa_mqtt_yourorg_...xxxx
@@ -126,7 +126,7 @@ c/
 | Environment Variable | Default                | Description         |
 | -------------------- | ---------------------- | ------------------- |
 | `MQTT_API_TOKEN`     | (required)             | Your MQTT API token |
-| `MQTT_HOST`          | `mqtt.tesaiot.com`     | MQTT broker host    |
+| `MQTT_HOST`          | `mqtt.tesaiot.dev`     | MQTT broker host    |
 | `MQTT_PORT`          | `8085`                 | WSS port            |
 | `MQTT_TOPIC`         | `device/+/telemetry/#` | Topic to subscribe  |
 

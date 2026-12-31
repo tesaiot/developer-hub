@@ -106,7 +106,7 @@ config = QuicConfiguration(
 config.load_verify_locations("ca.crt")
 
 async with connect(
-    "mqtt.tesaiot.com", 14567,
+    "mqtt.tesaiot.dev", 14567,
     configuration=config
 ) as protocol:
     # MQTT over QUIC connection established

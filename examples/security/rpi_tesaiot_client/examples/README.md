@@ -216,7 +216,7 @@ typedef enum {
 typedef struct {
     char device_id[64];              // Device UUID (MQTT topic routing)
     char device_uid[128];            // Trust M UID (MQTT client ID)
-    char mqtt_broker_url[256];       // e.g., "ssl://mqtt.tesaiot.com:8883"
+    char mqtt_broker_url[256];       // e.g., "ssl://mqtt.tesaiot.dev:8883"
     char ca_cert_path[256];          // TESAIoT CA certificate
     char factory_cert_path[256];     // Factory certificate OID
     char factory_key_path[256];      // Factory key OID
@@ -527,7 +527,7 @@ Options:
 #define TESAIOT_DEVICE_UID      "your-trust-m-uid-54-hex-chars"
 
 // MQTT broker
-#define TESAIOT_MQTT_BROKER_URL "ssl://mqtt.tesaiot.com:8883"
+#define TESAIOT_MQTT_BROKER_URL "ssl://mqtt.tesaiot.dev:8883"
 
 // License key (get from TESAIoT Platform)
 #define TESAIOT_LICENSE_KEY     "your-base64-license-key..."
@@ -747,7 +747,7 @@ i2cdetect -y 1  # Should show 0x30
 
 ```bash
 # Test TLS connection
-openssl s_client -connect mqtt.tesaiot.com:8883
+openssl s_client -connect mqtt.tesaiot.dev:8883
 
 # Check CA certificate
 openssl verify -CAfile /tmp/tesaiot_ca.pem /tmp/tesaiot_ca.pem

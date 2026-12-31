@@ -47,7 +47,7 @@ This will:
 ```
 ✅ .env file created successfully
 📋 Configuration Summary:
-   Host: mqtt.tesaiot.com
+   Host: mqtt.tesaiot.dev
    Port: 14567 (UDP)
    Transport: QUIC
    Username: 3cb4589c-007a-4bac-866c-d97bf73cef50
@@ -74,7 +74,7 @@ python test_mqtt_quic.py
 TESA IoT Platform - MQTT over QUIC Test
 ============================================================
 
-✅ Connected to mqtt.tesaiot.com:14567
+✅ Connected to mqtt.tesaiot.dev:14567
    Transport: QUIC
    Device ID: 3cb4589c-007a-4bac-866c-d97bf73cef50
 📥 Subscribed to: devices/{device_id}/command
@@ -130,7 +130,7 @@ See [python/README.md](python/README.md) and [c_cpp/README.md](c_cpp/README.md) 
 
 ```bash
 # MQTT Broker Settings
-MQTT_HOST=mqtt.tesaiot.com
+MQTT_HOST=mqtt.tesaiot.dev
 MQTT_PORT=14567
 MQTT_TRANSPORT=quic
 
@@ -177,7 +177,7 @@ credential_certifcates/*.txt
 
 **Solutions:**
 1. Check firewall allows **UDP port 14567** (QUIC) or **TCP port 8884** (MQTTS)
-2. Verify `MQTT_HOST` resolves: `ping mqtt.tesaiot.com`
+2. Verify `MQTT_HOST` resolves: `ping mqtt.tesaiot.dev`
 3. Check credentials are correct in `.env`
 
 ### Certificate Error

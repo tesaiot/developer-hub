@@ -30,7 +30,7 @@ Python client for real-time telemetry streaming from TESAIoT Platform via WebSoc
 ┌─────────────────────────────────────────────────────────────────┐
 │                    TESAIoT Platform (EMQX)                      │
 ├─────────────────────────────────────────────────────────────────┤
-│  WSS Endpoint: wss://mqtt.tesaiot.com:8085/mqtt                 │
+│  WSS Endpoint: wss://mqtt.tesaiot.dev:8085/mqtt                 │
 │  ├── Token Validation                                           │
 │  │   └── Verify tesa_mqtt_* format token                        │
 │  ├── Topic Authorization                                        │
@@ -66,7 +66,7 @@ Python client for real-time telemetry streaming from TESAIoT Platform via WebSoc
 │  2. Create paho.mqtt.Client with WebSocket transport            │
 │  3. Configure TLS (CERT_NONE for self-signed)                   │
 │  4. Set username/password (both = token)                        │
-│  5. Connect to mqtt.tesaiot.com:8085/mqtt                       │
+│  5. Connect to mqtt.tesaiot.dev:8085/mqtt                       │
 └─────────────────────────────────────────────────────────────────┘
                  │
                  ▼

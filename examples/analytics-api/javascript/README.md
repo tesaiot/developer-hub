@@ -22,7 +22,7 @@ npm install
 import { AnalyticsClient } from './analytics-client.js';
 
 const client = new AnalyticsClient({
-    baseUrl: 'https://admin.tesaiot.com/api/v1/bdh-ai',
+    baseUrl: 'https://admin.tesaiot.dev/api/v1/bdh-ai',
     apiToken: 'your_jwt_token'
 });
 
@@ -62,7 +62,7 @@ const status = await client.getConnectivityStatus();
 Set environment variables or pass to client constructor:
 
 ```bash
-export TESAIOT_API_URL="https://admin.tesaiot.com/api/v1/bdh-ai"
+export TESAIOT_API_URL="https://admin.tesaiot.dev/api/v1/bdh-ai"
 export TESAIOT_API_TOKEN="your_jwt_token"
 ```
 

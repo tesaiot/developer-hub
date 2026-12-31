@@ -57,7 +57,7 @@ n8n start
 2. Click on nodes with warning icons
 3. Add your TESAIoT API credentials:
    - **API Key**: From TESAIoT Admin UI
-   - **Base URL**: `https://api.tesaiot.com`
+   - **Base URL**: `https://api.tesaiot.dev`
 
 ### 3. Activate Workflow
 
@@ -127,7 +127,7 @@ Use these in your custom n8n workflows:
 ```json
 {
   "method": "GET",
-  "url": "https://api.tesaiot.com/api/v1/devices",
+  "url": "https://api.tesaiot.dev/api/v1/devices",
   "headers": {
     "X-API-KEY": "{{ $credentials.apiKey }}"
   }

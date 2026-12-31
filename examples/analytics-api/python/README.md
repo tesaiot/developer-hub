@@ -69,7 +69,7 @@ nano .env
 
 Set your token in `.env`:
 ```env
-TESAIOT_API_URL=https://admin.tesaiot.com/api/v1/bdh-ai
+TESAIOT_API_URL=https://admin.tesaiot.dev/api/v1/bdh-ai
 TESAIOT_API_TOKEN=tesa_ak_your_api_key_here
 ```
 
@@ -79,7 +79,7 @@ TESAIOT_API_TOKEN=tesa_ak_your_api_key_here
 from analytics_client import AnalyticsClient
 
 client = AnalyticsClient(
-    base_url="https://admin.tesaiot.com/api/v1/bdh-ai",
+    base_url="https://admin.tesaiot.dev/api/v1/bdh-ai",
     api_token="tesa_ak_your_api_key_here"
 )
 ```

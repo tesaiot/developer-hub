@@ -7,7 +7,7 @@
  *   import { AnalyticsClient } from './analytics-client.js';
  *
  *   const client = new AnalyticsClient({
- *       baseUrl: 'https://admin.tesaiot.com/api/v1/bdh-ai',
+ *       baseUrl: 'https://admin.tesaiot.dev/api/v1/bdh-ai',
  *       apiToken: 'your_jwt_token'
  *   });
  *
@@ -71,7 +71,7 @@ export class AnalyticsClient {
     constructor(options = {}) {
         this.baseUrl = options.baseUrl ||
             process.env.TESAIOT_API_URL ||
-            'https://admin.tesaiot.com/api/v1/bdh-ai';
+            'https://admin.tesaiot.dev/api/v1/bdh-ai';
 
         this.apiToken = options.apiToken || process.env.TESAIOT_API_TOKEN;
         this.timeout = options.timeout || 30000;

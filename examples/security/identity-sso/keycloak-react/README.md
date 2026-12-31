@@ -89,7 +89,7 @@ keycloak-react/
 | `VITE_KEYCLOAK_URL`       | Keycloak server URL | `https://auth.tesaiot.org`         |
 | `VITE_KEYCLOAK_REALM`     | Keycloak realm name | `tesa-iot-platform`                |
 | `VITE_KEYCLOAK_CLIENT_ID` | OAuth client ID     | `tesa-iot-web`                     |
-| `VITE_API_BASE_URL`       | TESAIoT API URL     | `https://admin.tesaiot.com/api/v1` |
+| `VITE_API_BASE_URL`       | TESAIoT API URL     | `https://admin.tesaiot.dev/api/v1` |
 
 ### Keycloak Client Setup
 

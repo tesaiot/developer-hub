@@ -9,7 +9,7 @@
  * the ota_client.c to use platform-specific HTTP and TLS libraries.
  *
  * Usage:
- *   ./ota_client --device-id "your-uuid" --server "admin.tesaiot.com"
+ *   ./ota_client --device-id "your-uuid" --server "admin.tesaiot.dev"
  */
 
 #include <stdio.h>
@@ -47,10 +47,10 @@ static void print_usage(const char *prog)
     printf("Examples:\n");
     printf("  # Check for updates (single poll)\n");
     printf("  %s --device-id \"95ad6ed3-c9a7-43e3-96ba-871f25b5cfe9\" \\\n", prog);
-    printf("      --server \"admin.tesaiot.com\" --token \"your-jwt-token\"\n");
+    printf("      --server \"admin.tesaiot.dev\" --token \"your-jwt-token\"\n");
     printf("\n");
     printf("  # Continuous polling every 60 seconds\n");
-    printf("  %s -d \"device-uuid\" -s \"admin.tesaiot.com\" -t \"token\" -l 60\n", prog);
+    printf("  %s -d \"device-uuid\" -s \"admin.tesaiot.dev\" -t \"token\" -l 60\n", prog);
     printf("\n");
     printf("  # Local testing without TLS\n");
     printf("  %s -d \"test-device\" -s \"localhost\" -p 8080 -n\n", prog);

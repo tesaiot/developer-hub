@@ -61,7 +61,7 @@ cp -r /path/to/downloaded/bundle/* ../../shared/devices_credentials/<device-name
 - `make prepare` to sync credentials into `./certs_credentials`
 - Run for 2 minutes (every 10s):
   - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com:9444 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
-  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
 
 สรุปเริ่มต้นเร็ว (TH)
 - ดาวน์โหลดบันเดิล mTLS จาก Admin UI → Credentials
@@ -156,7 +156,7 @@ Run — MQTTS (mTLS)
 
 ```bash
 COMM_MODE=MQTTS \
-MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8883 \
+MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8883 \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```
@@ -216,7 +216,7 @@ Test Results (2025‑09‑15) — 2‑minute run
   - Notes: client cert/key were used; server TLS verification via system trust (public CA) succeeded.
 - MQTTS mTLS (port 8883): OK. Published every 10s for 2 minutes.
   - Command:
-    - `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.com --port 8883 --period 2 --interval 10`
+    - `COMM_MODE=MQTTS CERTS_DIR=./certs_credentials ./device_client --host mqtt.tesaiot.dev --port 8883 --period 2 --interval 10`
   - Notes: TLS handshake and PUBACK received (QoS1) each cycle.
 
 Recommendations

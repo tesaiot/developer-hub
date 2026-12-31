@@ -116,7 +116,7 @@ Edit `.env` with your credentials:
 
 ```env
 # MQTT Broker Settings
-MQTT_HOST=mqtt.tesaiot.com
+MQTT_HOST=mqtt.tesaiot.dev
 MQTT_PORT=14567
 MQTT_TRANSPORT=quic
 
@@ -148,7 +148,7 @@ python mqtt_quic_aioquic.py
 | Setting | Value |
 |---------|-------|
 | Protocol | MQTT over QUIC |
-| Host | mqtt.tesaiot.com |
+| Host | mqtt.tesaiot.dev |
 | Port | 14567 (UDP) |
 | TLS | 1.3 (built-in) |
 | Auth | Username/Password |
@@ -213,7 +213,7 @@ Uses paho-mqtt library (requires QUIC support build).
 ### Endpoint
 ```
 Protocol: mqtts://
-Host: tesaiot.com
+Host: tesaiot.dev
 Port: 14567
 Transport: QUIC (UDP)
 ```

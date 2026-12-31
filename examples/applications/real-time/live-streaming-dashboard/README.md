@@ -78,7 +78,7 @@ cp .env.example .env
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `VITE_MQTT_BROKER_URL` | WSS MQTT broker URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| `VITE_MQTT_BROKER_URL` | WSS MQTT broker URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 | `VITE_MQTT_TOPIC` | Telemetry topic pattern | `device/+/telemetry/#` |
 
 ### Chart Series

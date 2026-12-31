@@ -343,7 +343,7 @@ int main(int argc, char **argv)
       (void)printf("OK: published (Server‑TLS MQTTS) to %s:%d %s\n", mqtt_host, mqtt_port, topic);
     } else {
       /* HTTPS (Server‑TLS): Bearer/X-API-KEY */
-      /* Use system trust for tesaiot.com (public CA) */
+      /* Use system trust for tesaiot.dev (public CA) */
       tls.ca_chain = NULL;
       tls.sni_name = NULL;
       iot_http_req_t hreq; (void)memset(&hreq, 0, sizeof(hreq));

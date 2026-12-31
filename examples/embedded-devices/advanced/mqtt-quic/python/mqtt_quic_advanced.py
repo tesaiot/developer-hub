@@ -66,7 +66,7 @@ class TransportType(Enum):
 @dataclass
 class ConnectionConfig:
     """MQTT over QUIC connection configuration"""
-    host: str = "mqtt.tesaiot.com"
+    host: str = "mqtt.tesaiot.dev"
     quic_port: int = 14567      # QUIC/UDP
     tcp_port: int = 8884        # TCP+TLS fallback
     keepalive: int = 60

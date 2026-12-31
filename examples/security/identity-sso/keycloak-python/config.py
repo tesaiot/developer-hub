@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     keycloak_client_secret: Optional[str] = None
 
     # TESAIoT API
-    tesaiot_api_url: str = "https://admin.tesaiot.com/api/v1"
+    tesaiot_api_url: str = "https://admin.tesaiot.dev/api/v1"
 
     # Token Storage
     token_storage: str = "file"  # file, keyring, memory

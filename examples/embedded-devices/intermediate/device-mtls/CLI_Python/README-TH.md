@@ -33,7 +33,7 @@
 ```bash
 cd tutorial/examples/device-to-platform/mTLS/CLI_Python
 
-# ส่งข้อความเดียวไปยัง broker จริงที่ mqtt.tesaiot.com:8883
+# ส่งข้อความเดียวไปยัง broker จริงที่ mqtt.tesaiot.dev:8883
 ./publish_mqtt_sample.sh --once
 
 # บังคับใช้ TLS 1.3 ขณะเชื่อมต่อ (ค่าเริ่มต้นยังเป็น TLS 1.2)

@@ -11,10 +11,10 @@ TESAIoT Platform supports WebSocket Secure (WSS) connections to the MQTT broker,
 | Property | Value |
 |----------|-------|
 | Protocol | WSS (WebSocket Secure) |
-| Host | `mqtt.tesaiot.com` |
+| Host | `mqtt.tesaiot.dev` |
 | Port | `8085` |
 | Path | `/mqtt` |
-| Full URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| Full URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 
 ### Authentication
 
@@ -111,7 +111,7 @@ Run the example and verify you receive telemetry from your devices.
 ### Cannot Connect
 
 1. Verify token is valid and not expired
-2. Check network connectivity to `mqtt.tesaiot.com:8085`
+2. Check network connectivity to `mqtt.tesaiot.dev:8085`
 3. Ensure firewall allows outbound WSS connections
 
 ### No Messages Received

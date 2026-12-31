@@ -55,7 +55,7 @@ WebSocket-based MQTT client using the `mqtt.js` library for real-time telemetry 
 require("dotenv").config();
 const config = {
   token: process.env.MQTT_API_TOKEN,
-  brokerUrl: "wss://mqtt.tesaiot.com:8085/mqtt",
+  brokerUrl: "wss://mqtt.tesaiot.dev:8085/mqtt",
   topic: "device/+/telemetry/#",
 };
 

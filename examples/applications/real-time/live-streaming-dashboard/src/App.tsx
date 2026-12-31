@@ -169,7 +169,7 @@ function App() {
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-gray-400">Broker:</dt>
-                  <dd>mqtt.tesaiot.com</dd>
+                  <dd>mqtt.tesaiot.dev</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-gray-400">Port:</dt>

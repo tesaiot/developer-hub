@@ -72,7 +72,7 @@ nano .env
 Required settings:
 ```bash
 DEVICE_ID=your-device-id
-MQTT_HOST=mqtt.tesaiot.com
+MQTT_HOST=mqtt.tesaiot.dev
 MQTT_PORT=8884
 MQTT_USERNAME=your-device-id
 MQTT_PASSWORD=your-password
@@ -112,12 +112,12 @@ rpi-servertls/
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `DEVICE_ID` | Device identifier | Required |
-| `MQTT_HOST` | MQTT broker hostname | `mqtt.tesaiot.com` |
+| `MQTT_HOST` | MQTT broker hostname | `mqtt.tesaiot.dev` |
 | `MQTT_PORT` | MQTT TLS port | `8884` |
 | `MQTT_USERNAME` | MQTT username (device_id) | Required |
 | `MQTT_PASSWORD` | MQTT password | Required |
 | `CA_CERT_PATH` | Path to CA certificate | `./certs/ca.pem` |
-| `API_BASE_URL` | HTTPS API endpoint | `https://api.tesaiot.com` |
+| `API_BASE_URL` | HTTPS API endpoint | `https://api.tesaiot.dev` |
 | `API_KEY` | API Key for HTTPS | Required for HTTPS mode |
 
 ## Telemetry Format

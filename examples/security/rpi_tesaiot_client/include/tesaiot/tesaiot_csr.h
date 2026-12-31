@@ -66,7 +66,7 @@ typedef enum {
 typedef struct {
     char device_id[TESAIOT_CSR_MAX_DEVICE_ID_LEN];       /**< Device UUID for topic routing and MQTT username */
     char device_uid[TESAIOT_CSR_MAX_DEVICE_UID_LEN];     /**< Trust M UID (OID 0xE0C2) for MQTT client identifier */
-    char mqtt_broker_url[TESAIOT_CSR_MAX_BROKER_URL_LEN]; /**< MQTT broker URL (e.g., "ssl://mqtt.tesaiot.com:8883") */
+    char mqtt_broker_url[TESAIOT_CSR_MAX_BROKER_URL_LEN]; /**< MQTT broker URL (e.g., "ssl://mqtt.tesaiot.dev:8883") */
     char ca_cert_path[TESAIOT_CSR_MAX_PATH_LEN];         /**< Path to CA certificate PEM file */
     char factory_cert_path[TESAIOT_CSR_MAX_PATH_LEN];    /**< Path to factory certificate PEM file */
     char factory_key_path[TESAIOT_CSR_MAX_PATH_LEN];     /**< Path to factory key file */

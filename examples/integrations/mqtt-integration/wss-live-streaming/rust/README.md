@@ -77,7 +77,7 @@ You should see:
 └─────────────────────────────────────────────────┘
 
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker: wss://mqtt.tesaiot.com:8085/mqtt
+  Broker: wss://mqtt.tesaiot.dev:8085/mqtt
   Client ID: tesaiot-rust-1738678800
   Token: tesa_mqtt_yourorg_...xxxx
 
@@ -114,7 +114,7 @@ rust/
 | Environment Variable | Default                            | Description              |
 | -------------------- | ---------------------------------- | ------------------------ |
 | `MQTT_API_TOKEN`     | (required)                         | Your MQTT API token      |
-| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.com:8085/mqtt` | WSS broker URL           |
+| `MQTT_BROKER_URL`    | `wss://mqtt.tesaiot.dev:8085/mqtt` | WSS broker URL           |
 | `MQTT_TOPIC`         | `device/+/telemetry/#`             | Topic to subscribe       |
 | `MQTT_CLIENT_ID`     | Auto-generated                     | Unique client identifier |
 

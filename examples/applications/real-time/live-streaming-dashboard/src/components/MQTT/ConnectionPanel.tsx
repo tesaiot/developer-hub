@@ -137,7 +137,7 @@ export function ConnectionPanel({
           <p className="text-xs text-gray-500 mt-1">
             Get your token from{' '}
             <a
-              href="https://admin.tesaiot.com"
+              href="https://admin.tesaiot.dev"
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-400 hover:underline"

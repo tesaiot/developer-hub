@@ -110,7 +110,7 @@ Authentication:
 # .env file
 TESAIOT_DEVICE_ID=rpi-sensor-001
 TESAIOT_API_KEY=tesa_mqtt_org_key_xxx
-TESAIOT_MQTT_HOST=mqtt.tesaiot.com
+TESAIOT_MQTT_HOST=mqtt.tesaiot.dev
 TESAIOT_MQTT_PORT=8883
 ```
 

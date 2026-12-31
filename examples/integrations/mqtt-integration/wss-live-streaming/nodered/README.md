@@ -73,7 +73,7 @@ open http://localhost:1880
 1. Double-click the **mqtt in** node
 2. Click the pencil icon next to **Server** to edit
 3. Set the following:
-   - **Server**: `mqtt.tesaiot.com`
+   - **Server**: `mqtt.tesaiot.dev`
    - **Port**: `8085`
    - **Connect automatically**: ✅
    - **Use TLS**: ✅

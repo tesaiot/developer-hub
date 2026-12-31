@@ -19,7 +19,7 @@ WebSocket-based MQTT clients for subscribing to real-time telemetry from TESAIoT
 │                              │                                                  │
 └──────────────────────────────┼──────────────────────────────────────────────────┘
                                │ WSS (TLS 1.2+)
-                               │ wss://mqtt.tesaiot.com:8085/mqtt
+                               │ wss://mqtt.tesaiot.dev:8085/mqtt
                                │
         ┌──────────────────────┴──────────────────────┐
         │                                             │

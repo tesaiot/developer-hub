@@ -108,9 +108,9 @@ extern const char *g_tesaiot_license_key;
 
 /**
  * @brief TESAIoT Platform MQTT Broker Address
- * @note MUST use mqtt.tesaiot.com (NOT broker.tesaiot.com)
+ * @note MUST use mqtt.tesaiot.dev (NOT broker.tesaiot.com)
  */
-#define TESAIOT_MQTT_BROKER_HOST        "mqtt.tesaiot.com"
+#define TESAIOT_MQTT_BROKER_HOST        "mqtt.tesaiot.dev"
 
 /**
  * @brief MQTT Ports
@@ -287,7 +287,7 @@ extern const char *g_tesaiot_license_key;
 /**
  * @brief TESAIoT Root and Intermediate CA Certificates
  *
- * Used for TLS server verification when connecting to mqtt.tesaiot.com
+ * Used for TLS server verification when connecting to mqtt.tesaiot.dev
  * This chain should be stored in Trust M OID 0xE0E9
  */
 #define TESAIOT_CA_CERTIFICATE \

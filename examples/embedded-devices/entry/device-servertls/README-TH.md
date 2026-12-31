@@ -18,8 +18,8 @@
 - ดาวน์โหลด Server-TLS bundles จาก Admin UI (เลือก include_password/include_api_key เมื่อจำเป็น)
 - รัน `make prepare` เพื่อซิงค์ให้ตรงกับฐานข้อมูล
 - รันทดสอบ 2 นาที (ส่งทุก 10 วินาที):
-  - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.com CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
-  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8884 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - HTTPS: `COMM_MODE=HTTPS API_BASE_URL=https://tesaiot.dev CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
+  - MQTTS: `COMM_MODE=MQTTS MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8884 CERTS_DIR=./certs_credentials ./device_client --period 2 --interval 10`
 
 ## โครงสร้างไดเรกทอรี
 
@@ -74,7 +74,7 @@ make deps
 
 ```bash
 COMM_MODE=HTTPS \
-API_BASE_URL=https://tesaiot.com \
+API_BASE_URL=https://tesaiot.dev \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```
@@ -83,7 +83,7 @@ CERTS_DIR=./certs_credentials \
 
 ```bash
 COMM_MODE=MQTTS \
-MQTT_HOST=mqtt.tesaiot.com MQTT_PORT=8884 \
+MQTT_HOST=mqtt.tesaiot.dev MQTT_PORT=8884 \
 CERTS_DIR=./certs_credentials \
 ./device_client
 ```

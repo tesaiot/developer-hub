@@ -15,7 +15,7 @@ Quick reference for TESAIoT Platform APIs used in the examples.
 
 | Parameter | Value |
 |-----------|-------|
-| Broker | `mqtt.tesaiot.com` |
+| Broker | `mqtt.tesaiot.dev` |
 | TLS Port | `8883` |
 | WSS Port | `8085` |
 | Protocol | MQTT 3.1.1 / 5.0 |
@@ -80,7 +80,7 @@ device/{device_id}/events/{event_type}
 ### Base URL
 
 ```
-https://admin.tesaiot.com/api/v1
+https://admin.tesaiot.dev/api/v1
 ```
 
 ### Authentication
@@ -170,7 +170,7 @@ Response:
 ### Streaming Endpoint
 
 ```
-wss://mqtt.tesaiot.com:8085/mqtt
+wss://mqtt.tesaiot.dev:8085/mqtt
 ```
 
 ### MQTT over WebSocket
@@ -180,7 +180,7 @@ Use mqtt.js library for browser connections:
 ```javascript
 import mqtt from 'mqtt';
 
-const client = mqtt.connect('wss://mqtt.tesaiot.com:8085/mqtt', {
+const client = mqtt.connect('wss://mqtt.tesaiot.dev:8085/mqtt', {
   username: 'tesa_mqtt_your-org_token...',
   password: '',
   protocolVersion: 5,

@@ -41,7 +41,7 @@
 #define DEFAULT_API_BASE_URL        "https://tesaiot.com:9444"
 
 /* MQTT defaults (mTLS): */
-#define DEFAULT_MQTT_HOST           "mqtt.tesaiot.com"
+#define DEFAULT_MQTT_HOST           "mqtt.tesaiot.dev"
 #define DEFAULT_MQTT_PORT           (8883U)
 
 /* Unified credentials directory for this example */

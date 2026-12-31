@@ -35,7 +35,7 @@ test: $(TARGET)
 # Run with sample device
 run: $(TARGET)
 	./$(TARGET) --device-id "95ad6ed3-c9a7-43e3-96ba-871f25b5cfe9" \
-		--server "admin.tesaiot.com" \
+		--server "admin.tesaiot.dev" \
 		--version "1.0.0" \
 		--platform "PSE84" \
 		--job-only

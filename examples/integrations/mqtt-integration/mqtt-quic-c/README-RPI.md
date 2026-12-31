@@ -104,7 +104,7 @@ cp /path/to/bundle/ca-chain.pem ./
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 [INFO] ✅ CA certificate loaded successfully
-[INFO] 🔌 Connecting to mqtts://tesaiot.com:14567 via QUIC...
+[INFO] 🔌 Connecting to mqtts://tesaiot.dev:14567 via QUIC...
 [INFO]    Username: 05f8968a-b400-4727-9678-b53cb0889fce
 [INFO]    Transport: QUIC (UDP)
 [INFO]    TLS Version: 1.3
@@ -150,7 +150,7 @@ sudo make install
 
 1. Verify UDP port 14567 is not blocked:
    ```bash
-   nc -uvz tesaiot.com 14567
+   nc -uvz tesaiot.dev 14567
    ```
 
 2. Check firewall rules:

@@ -32,7 +32,7 @@
  * Configuration
  * ========================================================================== */
 
-#define DEFAULT_HOST "mqtt.tesaiot.com"
+#define DEFAULT_HOST "mqtt.tesaiot.dev"
 #define DEFAULT_PORT 8085
 #define DEFAULT_TOPIC "device/+/telemetry/#"
 #define KEEPALIVE 60
@@ -304,7 +304,7 @@ static int validate_config(const Config *config)
         fprintf(stderr, "\n");
         fprintf(stderr, "Please set MQTT_API_TOKEN environment variable\n");
         fprintf(stderr, "Generate a token from TESAIoT Admin UI:\n");
-        fprintf(stderr, "  1. Login to https://admin.tesaiot.com\n");
+        fprintf(stderr, "  1. Login to https://admin.tesaiot.dev\n");
         fprintf(stderr, "  2. Go to Organization Settings > MQTT API Tokens\n");
         fprintf(stderr, "  3. Click \"Generate New Token\"\n");
         return 0;

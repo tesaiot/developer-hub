@@ -55,14 +55,14 @@ make clean
 
 # Check for updates (single poll)
 ./ota_client --device-id "your-device-uuid" \
-    --server "admin.tesaiot.com" \
+    --server "admin.tesaiot.dev" \
     --token "your-jwt-token"
 
 # Continuous polling every 60 seconds
-./ota_client -d "device-uuid" -s "admin.tesaiot.com" -t "token" -l 60
+./ota_client -d "device-uuid" -s "admin.tesaiot.dev" -t "token" -l 60
 
 # Check job document only (don't download)
-./ota_client -d "device-uuid" -s "admin.tesaiot.com" -t "token" --job-only
+./ota_client -d "device-uuid" -s "admin.tesaiot.dev" -t "token" --job-only
 
 # Local testing without TLS
 ./ota_client -d "test-device" -s "localhost" -p 8080 --no-tls
@@ -75,7 +75,7 @@ make clean
 ```c
 ota_client_t ota;
 ota_init(&ota, "device-uuid", "1.0.0", "PSE84");
-ota_set_server(&ota, "admin.tesaiot.com", 443, 1);
+ota_set_server(&ota, "admin.tesaiot.dev", 443, 1);
 ota_set_auth_token(&ota, "jwt-token");
 ```
 

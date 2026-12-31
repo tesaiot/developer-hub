@@ -98,10 +98,10 @@ The `.env` file supports the following values:
 | `TESAIOT_API_KEY` (required) | API key provided by APISIX |
 | `TESAIOT_ORGANIZATION_ID` (optional) | Optional organization override |
 | `TESAIOT_USER_EMAIL` (optional) | Optional user context header |
-| `TESAIOT_REALTIME_WS_URL` (optional) | WebSocket endpoint for live telemetry (defaults to `wss://admin.tesaiot.com/ws/telemetry`) |
+| `TESAIOT_REALTIME_WS_URL` (optional) | WebSocket endpoint for live telemetry (defaults to `wss://admin.tesaiot.dev/ws/telemetry`) |
 
 Default values from `config.yaml`:
-- `api_gateway.base_url` → `https://admin.tesaiot.com/api/v1/external`
+- `api_gateway.base_url` → `https://admin.tesaiot.dev/api/v1/external`
 - `verify_tls` → `true`
 - `default_schema` → `industrial_device`
 
@@ -173,7 +173,7 @@ Telemetry avg msg/min 0.0
 
 Verify with `curl` (replace `<key>`):
 ```bash
-curl -i https://admin.tesaiot.com/api/v1/external/health \
+curl -i https://admin.tesaiot.dev/api/v1/external/health \
   -H "X-API-Key: <key>"
 ```
 Expected: `200` with status `{"status":"healthy"}`

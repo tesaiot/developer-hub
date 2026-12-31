@@ -85,7 +85,7 @@ You should see:
 
 ```
 Connecting to TESAIoT MQTT Broker via WSS...
-  Broker: mqtt.tesaiot.com:8085/mqtt
+  Broker: mqtt.tesaiot.dev:8085/mqtt
   Client ID: tesaiot-python-1702123456
   Token: tesa_mqtt_yourorg_...xxxx
 Connected to TESAIoT MQTT Broker!
@@ -112,7 +112,7 @@ When devices publish telemetry, you'll see:
 | Environment Variable | Description | Default |
 |---------------------|-------------|---------|
 | `MQTT_API_TOKEN` | Your MQTT API token (required) | - |
-| `MQTT_BROKER_URL` | WSS broker URL | `wss://mqtt.tesaiot.com:8085/mqtt` |
+| `MQTT_BROKER_URL` | WSS broker URL | `wss://mqtt.tesaiot.dev:8085/mqtt` |
 | `MQTT_SUBSCRIBE_TOPIC` | Topics to subscribe | `device/+/telemetry/#` |
 | `MQTT_CLIENT_ID` | Unique client identifier | Auto-generated |
 
@@ -186,7 +186,7 @@ import asyncio_mqtt as aiomqtt
 
 async def main():
     async with aiomqtt.Client(
-        hostname="mqtt.tesaiot.com",
+        hostname="mqtt.tesaiot.dev",
         port=8085,
         username=token,
         password=token,

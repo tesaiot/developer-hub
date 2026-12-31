@@ -108,7 +108,7 @@ def load_settings() -> Settings:
         config = yaml.safe_load(cfg_file) or {}
 
     api_gateway_cfg = config.get("api_gateway", {})
-    base_url = (api_gateway_cfg.get("base_url") or "https://admin.tesaiot.com/api/v1").rstrip("/")
+    base_url = (api_gateway_cfg.get("base_url") or "https://admin.tesaiot.dev/api/v1").rstrip("/")
     timeout = int(api_gateway_cfg.get("timeout_seconds", 15))
     verify_tls = bool(api_gateway_cfg.get("verify_tls", True))
     default_schema = api_gateway_cfg.get("default_schema", "industrial_device")

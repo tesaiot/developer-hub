@@ -123,7 +123,7 @@ make
 Edit the source or use environment variables:
 
 ```bash
-export MQTT_HOST=mqtt.tesaiot.com
+export MQTT_HOST=mqtt.tesaiot.dev
 export MQTT_PORT=14567
 export MQTT_USERNAME=your-device-id
 export MQTT_PASSWORD=your-password
@@ -141,7 +141,7 @@ export MQTT_CA_CERT=./certs/ca-chain.pem
 | Setting | Value |
 |---------|-------|
 | Protocol | MQTT over QUIC |
-| Host | mqtt.tesaiot.com |
+| Host | mqtt.tesaiot.dev |
 | Port | 14567 (UDP) |
 | TLS | 1.3 (built-in) |
 | Auth | Username/Password |
@@ -212,7 +212,7 @@ Uses paho-mqtt library (requires QUIC support build).
 ### Endpoint
 ```
 Protocol: mqtts://
-Host: tesaiot.com
+Host: tesaiot.dev
 Port: 14567
 Transport: QUIC (UDP)
 ```
