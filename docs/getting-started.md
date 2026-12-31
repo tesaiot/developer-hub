@@ -11,7 +11,7 @@ This guide will help you get started with TESAIoT Platform examples.
 
 ## Prerequisites
 
-- **TESAIoT Platform Account**: Sign up at [admin.tesaiot.com](https://admin.tesaiot.com)
+- **TESAIoT Platform Account**
 - **Docker**: For containerized deployment (recommended)
 - **Git**: For cloning the repository
 

@@ -27,7 +27,7 @@ Simple command-line MQTT client for testing and scripting.
 - Scripted data ingestion
 - Development debugging
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/python-cli)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/embedded-devices/entry/python-cli)
 
 ---
 
@@ -45,7 +45,7 @@ Production-ready device client with mutual TLS authentication.
 - High-security environments
 - Infineon PSoC, STM32, Raspberry Pi deployments
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/device-mtls)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/embedded-devices/intermediate/device-mtls)
 
 ---
 
@@ -63,7 +63,7 @@ Device client with server TLS and token authentication.
 - Shared test devices
 - Quick prototyping
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/device-servertls)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/embedded-devices/entry/device-servertls)
 
 ---
 
@@ -83,7 +83,7 @@ Entry-level MQTT client using QUIC transport protocol.
 
 **Languages**: Python, C/C++
 
-[View Python Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/integrations/mqtt-integration/mqtt-quic-python)
+[View Python Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/embedded-devices/entry/mqtt-quic-python)
 
 [View C/C++ Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/integrations/mqtt-integration/mqtt-quic-c)
 
@@ -141,7 +141,7 @@ Node-RED flows for TESAIoT Platform integration.
 - Rapid prototyping
 - Non-developer IoT projects
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/nodered-integration)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/applications/visual-automation/nodered-integration)
 
 ---
 
@@ -159,7 +159,7 @@ React-based IoT monitoring dashboard.
 - White-label dashboards
 - Admin interfaces
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/react-dashboard)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/applications/visualization/react-dashboard)
 
 ---
 
@@ -177,7 +177,7 @@ WebSocket MQTT streaming for browser applications.
 - Single-page applications
 - Real-time visualizations
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/wss-mqtt-streaming)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/applications/real-time/wss-mqtt-streaming)
 
 ---
 
@@ -200,7 +200,7 @@ FastAPI-based AI inference service template.
 - Anomaly detection services
 - Custom ML model hosting
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/ai-service-template)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/integrations/ai-services/ai-service-template)
 
 ---
 
@@ -219,7 +219,7 @@ Real-time telemetry visualization dashboard with MQTT WebSocket.
 - Telemetry debugging
 - Demo dashboards
 
-[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/live-streaming-dashboard)
+[View Example →](https://github.com/tesaiot/developer-hub/tree/main/examples/applications/real-time/live-streaming-dashboard)
 
 ---
 

@@ -212,7 +212,7 @@ make test
 
 ## Getting Help
 
-- **Questions**: Open a [Discussion](https://github.com/tesaiot/developer-hub/discussions)
+- **Questions**: Open an [Issue](https://github.com/tesaiot/developer-hub/issues)
 - **Bugs**: Open an [Issue](https://github.com/tesaiot/developer-hub/issues)
 - **Security**: Email security@tesaiot.com (do not open public issue)
 
